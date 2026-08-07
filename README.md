@@ -2,10 +2,17 @@
 
 **लिपिका** · Identify the font in an image of Indic-script text.
 
+[![PyPI](https://img.shields.io/pypi/v/lipika?color=blue&label=pip%20install%20lipika)](https://pypi.org/project/lipika/)
+[![Python](https://img.shields.io/pypi/pyversions/lipika)](https://pypi.org/project/lipika/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+[![HF Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-loopdesk--ai%2Flipika-orange)](https://huggingface.co/loopdesk-ai/lipika)
+[![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-lipika--demo-yellow)](https://huggingface.co/spaces/anilpai/lipika-demo)
+
 Upload a crop of text in any of 13 Indic scripts and Lipika returns the font
 family, weight, italic flag, and a hosted WOFF2 URL you can use immediately —
 plus visually-nearest alternatives from a retrieval index.
 
+- 📦 **PyPI**: [`pip install lipika`](https://pypi.org/project/lipika/)
 - 🤗 **Model**: [loopdesk-ai/lipika](https://huggingface.co/loopdesk-ai/lipika)
 - 🎨 **Demo**: [anilpai/lipika-demo](https://huggingface.co/spaces/anilpai/lipika-demo)
 
@@ -47,6 +54,43 @@ calibrated `uncertain` / `match_quality` flags for open-set inputs.
 pip install "lipika[demo]"
 python -m fontrecog.demo --repo loopdesk-ai/lipika   # Gradio on :7861
 ```
+
+## Why this exists
+
+India's internet has gone decisively Indic — ~98% of its 886M+ internet users consume
+Indian-language content (IAMAI–Kantar 2024) — and its visual culture is the world's largest:
+1,700–2,400 films a year in 20+ languages, 240M+ newspapers in daily circulation. Yet every
+mainstream font identifier (WhatTheFont, Matcherator, Adobe Match Font) is trained on Latin
+catalogs and fails outright on Devanagari, Tamil, or Bengali; academic prior art
+(DeepFont) is Latin-only. Indic type is also genuinely harder: conjunct ligatures reshape
+glyphs by context, sibling families are near-identical, and government/DTP workflows still
+run on non-Unicode legacy encodings (Kruti Dev, DevLys) whose documents are unreadable
+unless you first identify the font from pixels. Full story on the
+[model card](https://huggingface.co/loopdesk-ai/lipika).
+
+## Why Loopdesk built this
+
+[Loopdesk](https://huggingface.co/loopdesk-ai) is an **agentic video editor — built from
+India, for the world** — and one of the first editors to support practically every free
+Indic font. Our pipeline analyses millions of video frames every second; when a frame
+contains Indic text, the editor needs to know *which font that is* to load the matching
+free font and keep the design consistent through edits. Nothing could answer that for
+Indic scripts, so we built Lipika and open-sourced it.
+
+## What you could build with it
+
+- A **"WhatTheFont for Indic" browser extension** — right-click any image (movie poster,
+  meme, news graphic) → family + instant WOFF2 preview; CPU inference takes seconds
+- **Movie-poster / title-card typography analysis** at Indian-cinema scale
+- **Font-aware OCR & archive digitization** — identify legacy families (Kruti Dev/DevLys)
+  before OCR; the bundled `krutidev → Unicode` converter makes those bytes recoverable
+- **Design & localization tooling** — match a screenshot to the nearest *free* font via
+  retrieval embeddings
+- **Brand/typography audits** and **document forensics** for Indic markets
+
+**Want to build an Indic font *generator*?** We'd love to help — open a
+[GitHub issue](https://github.com/Loopdesk-AI/lipika/issues) or start a
+[HF discussion](https://huggingface.co/loopdesk-ai/lipika/discussions).
 
 ## How it was built
 
