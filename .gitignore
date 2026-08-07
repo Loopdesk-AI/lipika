@@ -7,3 +7,6 @@ __pycache__/
 runs/**/*.pt
 runs/**/*.npz
 dist/
+
+# internal build log, not for public repo
+plan.md
