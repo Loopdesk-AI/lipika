@@ -1,0 +1,295 @@
+{
+  "val_shards": {
+    "n": 4338,
+    "family_top1": 0.9597,
+    "family_top5": 0.9938,
+    "script_top1": 0.9894,
+    "weight_mae": 36.3,
+    "per_script": {
+      "bengali": {
+        "n": 298,
+        "family_top1": 0.9631,
+        "family_top5": 0.9899
+      },
+      "devanagari": {
+        "n": 1793,
+        "family_top1": 0.9364,
+        "family_top5": 0.9961
+      },
+      "gujarati": {
+        "n": 324,
+        "family_top1": 0.9815,
+        "family_top5": 0.9969
+      },
+      "gurmukhi": {
+        "n": 264,
+        "family_top1": 0.9886,
+        "family_top5": 0.9924
+      },
+      "kannada": {
+        "n": 258,
+        "family_top1": 0.9845,
+        "family_top5": 0.9922
+      },
+      "malayalam": {
+        "n": 258,
+        "family_top1": 0.9651,
+        "family_top5": 0.9845
+      },
+      "meetei_mayek": {
+        "n": 54,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "odia": {
+        "n": 171,
+        "family_top1": 0.9883,
+        "family_top5": 0.9883
+      },
+      "ol_chiki": {
+        "n": 24,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "perso_arabic": {
+        "n": 57,
+        "family_top1": 0.9825,
+        "family_top5": 1.0
+      },
+      "tamil": {
+        "n": 459,
+        "family_top1": 0.9586,
+        "family_top5": 0.9913
+      },
+      "telugu": {
+        "n": 378,
+        "family_top1": 0.9841,
+        "family_top5": 0.9947
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "Noto Sans Devanagari",
+        "pred": "Noto Sans",
+        "count": 52
+      },
+      {
+        "true": "Lohit Bengali",
+        "pred": "Lohit Assamese",
+        "count": 6
+      },
+      {
+        "true": "Jaini",
+        "pred": "Jaini Purva",
+        "count": 6
+      },
+      {
+        "true": "Tiro Devanagari Hindi",
+        "pred": "Tiro Devanagari Marathi",
+        "count": 6
+      },
+      {
+        "true": "Lohit Tamil",
+        "pred": "Lohit Tamil Classical",
+        "count": 5
+      },
+      {
+        "true": "Lohit Marathi",
+        "pred": "Lohit Devanagari",
+        "count": 4
+      },
+      {
+        "true": "Tiro Devanagari Sanskrit",
+        "pred": "Tiro Devanagari Marathi",
+        "count": 4
+      },
+      {
+        "true": "Tiro Devanagari Marathi",
+        "pred": "Tiro Devanagari Sanskrit",
+        "count": 3
+      },
+      {
+        "true": "Noto Sans",
+        "pred": "Noto Sans Devanagari",
+        "count": 3
+      },
+      {
+        "true": "Hind",
+        "pred": "Hind Siliguri",
+        "count": 2
+      },
+      {
+        "true": "Mukta",
+        "pred": "Mukta Mahee",
+        "count": 2
+      },
+      {
+        "true": "Mukta Vaani",
+        "pred": "Mukta Mahee",
+        "count": 2
+      },
+      {
+        "true": "Palanquin",
+        "pred": "Palanquin Dark",
+        "count": 2
+      },
+      {
+        "true": "Anek Gurmukhi",
+        "pred": "Anek Odia",
+        "count": 2
+      },
+      {
+        "true": "Anek Kannada",
+        "pred": "Anek Odia",
+        "count": 2
+      }
+    ]
+  },
+  "real_r1": {
+    "n": 2433,
+    "family_top1": 0.8068,
+    "family_top5": 0.9157,
+    "script_top1": 0.9396,
+    "weight_mae": 82.8,
+    "per_script": {
+      "bengali": {
+        "n": 158,
+        "family_top1": 0.8608,
+        "family_top5": 0.9494
+      },
+      "devanagari": {
+        "n": 974,
+        "family_top1": 0.7526,
+        "family_top5": 0.9025
+      },
+      "gujarati": {
+        "n": 179,
+        "family_top1": 0.7989,
+        "family_top5": 0.8939
+      },
+      "gurmukhi": {
+        "n": 144,
+        "family_top1": 0.8611,
+        "family_top5": 0.9306
+      },
+      "kannada": {
+        "n": 154,
+        "family_top1": 0.8377,
+        "family_top5": 0.9351
+      },
+      "malayalam": {
+        "n": 154,
+        "family_top1": 0.8247,
+        "family_top5": 0.8961
+      },
+      "meetei_mayek": {
+        "n": 31,
+        "family_top1": 0.8387,
+        "family_top5": 0.9032
+      },
+      "odia": {
+        "n": 100,
+        "family_top1": 0.9,
+        "family_top5": 0.95
+      },
+      "ol_chiki": {
+        "n": 15,
+        "family_top1": 0.9333,
+        "family_top5": 0.9333
+      },
+      "perso_arabic": {
+        "n": 36,
+        "family_top1": 0.8333,
+        "family_top5": 0.9722
+      },
+      "tamil": {
+        "n": 280,
+        "family_top1": 0.8179,
+        "family_top5": 0.925
+      },
+      "telugu": {
+        "n": 208,
+        "family_top1": 0.875,
+        "family_top5": 0.9231
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "Noto Sans Devanagari",
+        "pred": "Noto Sans",
+        "count": 22
+      },
+      {
+        "true": "Noto Sans",
+        "pred": "Noto Sans Devanagari",
+        "count": 6
+      },
+      {
+        "true": "Lohit Bengali",
+        "pred": "Lohit Assamese",
+        "count": 4
+      },
+      {
+        "true": "Biryani",
+        "pred": "Kruti Dev 060",
+        "count": 4
+      },
+      {
+        "true": "Palanquin",
+        "pred": "Palanquin Dark",
+        "count": 4
+      },
+      {
+        "true": "Tiro Devanagari Hindi",
+        "pred": "Tiro Devanagari Marathi",
+        "count": 4
+      },
+      {
+        "true": "Tiro Devanagari Sanskrit",
+        "pred": "Martel",
+        "count": 4
+      },
+      {
+        "true": "Baloo Chettan 2",
+        "pred": "Manjari",
+        "count": 4
+      },
+      {
+        "true": "Baloo Da 2",
+        "pred": "Hind Siliguri",
+        "count": 4
+      },
+      {
+        "true": "Noto Nastaliq Urdu",
+        "pred": "Gulzar",
+        "count": 4
+      },
+      {
+        "true": "Noto Serif Telugu",
+        "pred": "Chathura",
+        "count": 4
+      },
+      {
+        "true": "Lohit Marathi",
+        "pred": "Lohit Devanagari",
+        "count": 3
+      },
+      {
+        "true": "Lohit Tamil",
+        "pred": "Lohit Tamil Classical",
+        "count": 3
+      },
+      {
+        "true": "Cambay",
+        "pred": "Kruti Dev 062",
+        "count": 3
+      },
+      {
+        "true": "Laila",
+        "pred": "Kruti Dev 056",
+        "count": 3
+      }
+    ]
+  },
+  "domain_gap_top1": 0.1529
+}

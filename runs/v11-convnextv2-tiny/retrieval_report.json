@@ -1,0 +1,30 @@
+{
+ "run": "v11-convnextv2-tiny",
+ "n_prototypes": 744,
+ "r1_retrieval_top1": 0.8886,
+ "r1_retrieval_top5": 0.9593,
+ "r1_sim_pcts_p01_p05_p50": [
+  0.3467,
+  0.5631,
+  0.9857
+ ],
+ "latin_sim_pcts_p50_p95": [
+  0.3762,
+  0.8428
+ ],
+ "suggested_unknown_threshold_p05": 0.5631,
+ "latin_flagged_rate_at_thr": 0.7417,
+ "unseen_sim_pcts_p05_p50_p95": [
+  0.5636,
+  0.827,
+  0.9866
+ ],
+ "unseen_families": [
+  "AnjaliOldLipi",
+  "Karumbi",
+  "Shobhika",
+  "Uroob"
+ ],
+ "unseen_flagged_rate_at_thr": 0.2533,
+ "unseen_post_add_top1": 0.6267
+}

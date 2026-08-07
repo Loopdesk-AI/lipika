@@ -1,0 +1,813 @@
+{
+  "summary": {
+    "n_crops": 21,
+    "script_acc": 0.7619,
+    "cls_top1_accept": 0.4286,
+    "cls_top5_accept": 0.619,
+    "retr_top1_accept": 0.381,
+    "retr_top5_accept": 0.7143,
+    "either_top1_accept": 0.4286,
+    "news_either_top1": 0.4286,
+    "specimen_either_top1": 0.0
+  },
+  "rows": [
+    {
+      "crop": "amarujala_0.png",
+      "site": "amarujala",
+      "kind": "news",
+      "gt_script": "devanagari",
+      "strict": [
+        "Noto Sans Devanagari"
+      ],
+      "accept": [
+        "Noto Sans Devanagari",
+        "Noto Sans"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Sans",
+        "Noto Sans Devanagari",
+        "Khula",
+        "Noto Sans Tamil",
+        "Noto Sans Malayalam"
+      ],
+      "retr_top5": [
+        "Noto Sans",
+        "Noto Sans Devanagari",
+        "Khula",
+        "Noto Sans Bengali",
+        "Palanquin Dark"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "amarujala_1.png",
+      "site": "amarujala",
+      "kind": "news",
+      "gt_script": "devanagari",
+      "strict": [
+        "Noto Sans Devanagari"
+      ],
+      "accept": [
+        "Noto Sans Devanagari",
+        "Noto Sans"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": true,
+      "cls_top5": [
+        "Kruti Dev Display 470",
+        "DevLys 110 Condensed",
+        "Dhurjati",
+        "Kruti Dev 360",
+        "Benne"
+      ],
+      "retr_top5": [
+        "Kruti Dev Display 470",
+        "DevLys 110 Condensed",
+        "Kruti Dev 365",
+        "Kruti Dev 360",
+        "Dhurjati"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": false,
+      "either_top1_accept": false,
+      "unknown_font": true
+    },
+    {
+      "crop": "amarujala_2.png",
+      "site": "amarujala",
+      "kind": "news",
+      "gt_script": "devanagari",
+      "strict": [
+        "Noto Sans Devanagari"
+      ],
+      "accept": [
+        "Noto Sans Devanagari",
+        "Noto Sans"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "Noto Sans Tamil",
+        "Khula",
+        "Noto Sans Bengali"
+      ],
+      "retr_top5": [
+        "Noto Sans",
+        "Noto Sans Devanagari",
+        "Noto Sans Bengali",
+        "Noto Sans Gujarati",
+        "Noto Sans Gurmukhi"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "news18hindi_0.png",
+      "site": "news18hindi",
+      "kind": "news",
+      "gt_script": "devanagari",
+      "strict": [
+        "Noto Sans Devanagari"
+      ],
+      "accept": [
+        "Noto Sans Devanagari",
+        "Noto Sans"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Sans",
+        "Martel Sans",
+        "Kruti Dev 160",
+        "Noto Sans Devanagari",
+        "Khula"
+      ],
+      "retr_top5": [
+        "Noto Sans",
+        "Noto Sans Devanagari",
+        "Martel Sans",
+        "Kruti Dev 160",
+        "DevLys 160 Wide"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "news18hindi_1.png",
+      "site": "news18hindi",
+      "kind": "news",
+      "gt_script": "devanagari",
+      "strict": [
+        "Noto Sans Devanagari"
+      ],
+      "accept": [
+        "Noto Sans Devanagari",
+        "Noto Sans"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": true,
+      "cls_top5": [
+        "Kruti Dev 114",
+        "Dhurjati",
+        "Lohit Malayalam",
+        "Kruti Dev Display 470",
+        "DevLys 110 Condensed"
+      ],
+      "retr_top5": [
+        "Kruti Dev 114",
+        "Kruti Dev Display 470",
+        "DevLys 110 Condensed",
+        "Dhurjati",
+        "Lohit Malayalam"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": false,
+      "either_top1_accept": false,
+      "unknown_font": false
+    },
+    {
+      "crop": "news18hindi_2.png",
+      "site": "news18hindi",
+      "kind": "news",
+      "gt_script": "devanagari",
+      "strict": [
+        "Noto Sans Devanagari"
+      ],
+      "accept": [
+        "Noto Sans Devanagari",
+        "Noto Sans"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Sans Devanagari",
+        "Sahitya",
+        "Noto Sans",
+        "Kruti Dev 670",
+        "Gurajada"
+      ],
+      "retr_top5": [
+        "Sahitya",
+        "Noto Sans Devanagari",
+        "Noto Sans",
+        "Kruti Dev 670",
+        "Utsaah"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": true
+    },
+    {
+      "crop": "hindutamil_0.png",
+      "site": "hindutamil",
+      "kind": "news",
+      "gt_script": "tamil",
+      "strict": [
+        "Mukta Malar"
+      ],
+      "accept": [
+        "Mukta Malar",
+        "Anek Tamil"
+      ],
+      "approx_gt": false,
+      "pred_script": "tamil",
+      "script_ok": true,
+      "cls_top5": [
+        "Mukta Malar",
+        "Noto Sans Tamil",
+        "Hind Madurai",
+        "Mukta Mahee",
+        "Mukta Vaani"
+      ],
+      "retr_top5": [
+        "Mukta Malar",
+        "Noto Sans Tamil",
+        "Noto Serif Tamil",
+        "Meera Tamil",
+        "Anek Tamil"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": true,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "hindutamil_1.png",
+      "site": "hindutamil",
+      "kind": "news",
+      "gt_script": "tamil",
+      "strict": [
+        "Mukta Malar"
+      ],
+      "accept": [
+        "Mukta Malar",
+        "Anek Tamil"
+      ],
+      "approx_gt": false,
+      "pred_script": "tamil",
+      "script_ok": true,
+      "cls_top5": [
+        "Mukta Malar",
+        "Meera Inimai",
+        "Meera Tamil",
+        "Meera",
+        "SakalBharati"
+      ],
+      "retr_top5": [
+        "Mukta Malar",
+        "Meera Tamil",
+        "Meera Inimai",
+        "Noto Sans Tamil",
+        "Lohit Tamil Classical"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": true,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "hindutamil_2.png",
+      "site": "hindutamil",
+      "kind": "news",
+      "gt_script": "tamil",
+      "strict": [
+        "Mukta Malar"
+      ],
+      "accept": [
+        "Mukta Malar",
+        "Anek Tamil"
+      ],
+      "approx_gt": false,
+      "pred_script": "devanagari",
+      "script_ok": false,
+      "cls_top5": [
+        "Kruti Dev 195",
+        "Kruti Dev 355",
+        "Akshar Unicode",
+        "Kruti Dev 365",
+        "Kruti Dev 125"
+      ],
+      "retr_top5": [
+        "Kruti Dev 195",
+        "Kruti Dev 355",
+        "Kruti Dev 365",
+        "Kruti Dev 190",
+        "Akshar Unicode"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": false,
+      "either_top1_accept": false,
+      "unknown_font": true
+    },
+    {
+      "crop": "dinamalar_0.png",
+      "site": "dinamalar",
+      "kind": "news",
+      "gt_script": "tamil",
+      "strict": [
+        "Mukta Malar"
+      ],
+      "accept": [
+        "Mukta Malar",
+        "Anek Tamil",
+        "Mukta"
+      ],
+      "approx_gt": true,
+      "pred_script": "latin",
+      "script_ok": false,
+      "cls_top5": [
+        "SakalBharati",
+        "Lohit Tamil",
+        "Meera Inimai",
+        "Noto Naskh Arabic",
+        "Kruti Dev 364"
+      ],
+      "retr_top5": [
+        "Lohit Tamil Classical",
+        "Lohit Tamil",
+        "Meera Tamil",
+        "Meera Inimai",
+        "SakalBharati"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": false,
+      "either_top1_accept": false,
+      "unknown_font": false
+    },
+    {
+      "crop": "dinamalar_1.png",
+      "site": "dinamalar",
+      "kind": "news",
+      "gt_script": "tamil",
+      "strict": [
+        "Mukta Malar"
+      ],
+      "accept": [
+        "Mukta Malar",
+        "Anek Tamil",
+        "Mukta"
+      ],
+      "approx_gt": true,
+      "pred_script": "tamil",
+      "script_ok": true,
+      "cls_top5": [
+        "Mukta Malar",
+        "Arima",
+        "Kruti Dev Display 470",
+        "IBM Plex Sans Devanagari",
+        "Uroob"
+      ],
+      "retr_top5": [
+        "Mukta Malar",
+        "Noto Serif Tamil",
+        "Noto Sans Tamil",
+        "Arima",
+        "Meera Tamil"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": true,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "dinamalar_2.png",
+      "site": "dinamalar",
+      "kind": "news",
+      "gt_script": "tamil",
+      "strict": [
+        "Mukta Malar"
+      ],
+      "accept": [
+        "Mukta Malar",
+        "Anek Tamil",
+        "Mukta"
+      ],
+      "approx_gt": true,
+      "pred_script": "perso_arabic",
+      "script_ok": false,
+      "cls_top5": [
+        "Oi",
+        "Noto Nastaliq Urdu",
+        "Kruti Dev Display 430",
+        "Jameel Noori Nastaleeq",
+        "Kruti Dev Display 460"
+      ],
+      "retr_top5": [
+        "Oi",
+        "Noto Nastaliq Urdu",
+        "Jameel Noori Nastaleeq",
+        "Gulzar",
+        "Scheherazade New"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": false,
+      "either_top1_accept": false,
+      "unknown_font": true
+    },
+    {
+      "crop": "mathrubhumi_0.png",
+      "site": "mathrubhumi",
+      "kind": "news",
+      "gt_script": "malayalam",
+      "strict": [
+        "Noto Sans Malayalam"
+      ],
+      "accept": [
+        "Noto Sans Malayalam"
+      ],
+      "approx_gt": false,
+      "pred_script": "malayalam",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Serif Malayalam",
+        "Akshar Unicode",
+        "Baloo Chettan 2",
+        "Anek Malayalam",
+        "Noto Sans Malayalam"
+      ],
+      "retr_top5": [
+        "Noto Serif Malayalam",
+        "Akshar Unicode",
+        "Baloo Chettan 2",
+        "Anek Malayalam",
+        "Noto Sans Malayalam"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": false,
+      "unknown_font": false
+    },
+    {
+      "crop": "mathrubhumi_1.png",
+      "site": "mathrubhumi",
+      "kind": "news",
+      "gt_script": "malayalam",
+      "strict": [
+        "Noto Sans Malayalam"
+      ],
+      "accept": [
+        "Noto Sans Malayalam"
+      ],
+      "approx_gt": false,
+      "pred_script": "malayalam",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Sans Malayalam",
+        "Noto Nastaliq Urdu",
+        "Nafees",
+        "Scheherazade New",
+        "SakalBharati"
+      ],
+      "retr_top5": [
+        "Noto Sans Malayalam",
+        "SakalBharati",
+        "Noto Nastaliq Urdu",
+        "Nafees",
+        "Nirmala UI"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": true,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "mathrubhumi_2.png",
+      "site": "mathrubhumi",
+      "kind": "news",
+      "gt_script": "malayalam",
+      "strict": [
+        "Noto Sans Malayalam"
+      ],
+      "accept": [
+        "Noto Sans Malayalam"
+      ],
+      "approx_gt": false,
+      "pred_script": "malayalam",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Sans Malayalam",
+        "Anek Gurmukhi",
+        "Anek Kannada",
+        "Noto Sans Gurmukhi",
+        "Biryani"
+      ],
+      "retr_top5": [
+        "Noto Sans Malayalam",
+        "Manjari",
+        "Noto Serif Malayalam",
+        "Noto Sans",
+        "Noto Sans Devanagari"
+      ],
+      "cls_top1_strict": true,
+      "cls_top1_accept": true,
+      "cls_top5_accept": true,
+      "retr_top1_strict": true,
+      "retr_top1_accept": true,
+      "retr_top5_accept": true,
+      "either_top1_accept": true,
+      "unknown_font": false
+    },
+    {
+      "crop": "prajavani_0.png",
+      "site": "prajavani",
+      "kind": "news",
+      "gt_script": "kannada",
+      "strict": [
+        "Anek Kannada"
+      ],
+      "accept": [
+        "Anek Kannada"
+      ],
+      "approx_gt": true,
+      "pred_script": "telugu",
+      "script_ok": false,
+      "cls_top5": [
+        "Hind Mysuru",
+        "Sirivennela",
+        "Gidugu",
+        "Hind Guntur",
+        "Baloo Tamma 2"
+      ],
+      "retr_top5": [
+        "Hind Mysuru",
+        "Sirivennela",
+        "Gidugu",
+        "Anek Telugu",
+        "Baloo Tamma 2"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": false,
+      "either_top1_accept": false,
+      "unknown_font": true
+    },
+    {
+      "crop": "prajavani_1.png",
+      "site": "prajavani",
+      "kind": "news",
+      "gt_script": "kannada",
+      "strict": [
+        "Anek Kannada"
+      ],
+      "accept": [
+        "Anek Kannada"
+      ],
+      "approx_gt": true,
+      "pred_script": "kannada",
+      "script_ok": true,
+      "cls_top5": [
+        "Hind Mysuru",
+        "Jameel Noori Nastaleeq",
+        "Ramabhadra",
+        "Baloo Tamma 2",
+        "Kruti Dev 380"
+      ],
+      "retr_top5": [
+        "Hind Mysuru",
+        "Baloo Tamma 2",
+        "Noto Sans Kannada",
+        "Jameel Noori Nastaleeq",
+        "Anek Kannada"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": false,
+      "unknown_font": false
+    },
+    {
+      "crop": "prajavani_2.png",
+      "site": "prajavani",
+      "kind": "news",
+      "gt_script": "kannada",
+      "strict": [
+        "Anek Kannada"
+      ],
+      "accept": [
+        "Anek Kannada"
+      ],
+      "approx_gt": true,
+      "pred_script": "kannada",
+      "script_ok": true,
+      "cls_top5": [
+        "Hind Mysuru",
+        "Noto Serif Tamil",
+        "Kurale",
+        "Gulzar",
+        "Jameel Noori Nastaleeq"
+      ],
+      "retr_top5": [
+        "Hind Mysuru",
+        "IBM Plex Sans Devanagari",
+        "Noto Sans Kannada",
+        "Anek Kannada",
+        "Nafees"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": false,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": false,
+      "unknown_font": false
+    },
+    {
+      "crop": "jang_0.png",
+      "site": "jang",
+      "kind": "news",
+      "gt_script": "perso_arabic",
+      "strict": [
+        "Nafees"
+      ],
+      "accept": [
+        "Nafees",
+        "Jameel Noori Nastaleeq",
+        "Noto Nastaliq Urdu"
+      ],
+      "approx_gt": true,
+      "pred_script": "malayalam",
+      "script_ok": false,
+      "cls_top5": [
+        "Noto Naskh Arabic",
+        "AnjaliOldLipi",
+        "Nafees",
+        "Nirmala UI",
+        "Kruti Dev 580"
+      ],
+      "retr_top5": [
+        "Noto Naskh Arabic",
+        "AnjaliOldLipi",
+        "Nafees",
+        "Karumbi",
+        "Nirmala UI"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": false,
+      "unknown_font": true
+    },
+    {
+      "crop": "jang_1.png",
+      "site": "jang",
+      "kind": "news",
+      "gt_script": "perso_arabic",
+      "strict": [
+        "Nafees"
+      ],
+      "accept": [
+        "Nafees",
+        "Jameel Noori Nastaleeq",
+        "Noto Nastaliq Urdu"
+      ],
+      "approx_gt": true,
+      "pred_script": "perso_arabic",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Naskh Arabic",
+        "Nafees",
+        "Scheherazade New",
+        "SakalBharati",
+        "AnjaliOldLipi"
+      ],
+      "retr_top5": [
+        "Noto Naskh Arabic",
+        "Nafees",
+        "Oi",
+        "SakalBharati",
+        "Scheherazade New"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": false,
+      "unknown_font": true
+    },
+    {
+      "crop": "jang_2.png",
+      "site": "jang",
+      "kind": "news",
+      "gt_script": "perso_arabic",
+      "strict": [
+        "Nafees"
+      ],
+      "accept": [
+        "Nafees",
+        "Jameel Noori Nastaleeq",
+        "Noto Nastaliq Urdu"
+      ],
+      "approx_gt": true,
+      "pred_script": "perso_arabic",
+      "script_ok": true,
+      "cls_top5": [
+        "Noto Naskh Arabic",
+        "SakalBharati",
+        "Noto Nastaliq Urdu",
+        "Nafees",
+        "Scheherazade New"
+      ],
+      "retr_top5": [
+        "Noto Naskh Arabic",
+        "SakalBharati",
+        "Oi",
+        "Nafees",
+        "Scheherazade New"
+      ],
+      "cls_top1_strict": false,
+      "cls_top1_accept": false,
+      "cls_top5_accept": true,
+      "retr_top1_strict": false,
+      "retr_top1_accept": false,
+      "retr_top5_accept": true,
+      "either_top1_accept": false,
+      "unknown_font": false
+    }
+  ]
+}

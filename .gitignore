@@ -1,0 +1,9 @@
+.venv/
+/data/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+runs/**/*.pt
+runs/**/*.npz
+dist/

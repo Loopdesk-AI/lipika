@@ -1,0 +1,18 @@
+{
+ "run": "v24-convnextv2-tiny",
+ "n_prototypes": 1194,
+ "r1_retrieval_top1": 0.8841,
+ "r1_retrieval_top5": 0.9671,
+ "r1_sim_pcts_p01_p05_p50": [
+  0.3958,
+  0.6148,
+  0.9888
+ ],
+ "latin_sim_pcts_p50_p95": [
+  0.6002,
+  0.9522
+ ],
+ "suggested_unknown_threshold_p05": 0.6148,
+ "latin_flagged_rate_at_thr": 0.5251,
+ "r1_keep_rate_perfam": 0.9371
+}

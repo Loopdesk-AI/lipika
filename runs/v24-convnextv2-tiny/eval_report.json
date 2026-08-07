@@ -1,0 +1,128 @@
+{
+  "v24_newfam": {
+    "n": 240,
+    "family_top1": 0.9167,
+    "family_top5": 0.975,
+    "script_top1": 0.9958,
+    "weight_mae": 60.0,
+    "per_script": {
+      "bengali": {
+        "n": 118,
+        "family_top1": 0.9237,
+        "family_top5": 0.9915
+      },
+      "gurmukhi": {
+        "n": 24,
+        "family_top1": 0.9583,
+        "family_top5": 1.0
+      },
+      "kannada": {
+        "n": 12,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "latin": {
+        "n": 19,
+        "family_top1": 0.6316,
+        "family_top5": 0.7368
+      },
+      "malayalam": {
+        "n": 11,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "odia": {
+        "n": 6,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "tamil": {
+        "n": 28,
+        "family_top1": 0.9286,
+        "family_top5": 1.0
+      },
+      "telugu": {
+        "n": 22,
+        "family_top1": 0.9545,
+        "family_top5": 1.0
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "Kalpurush",
+        "pred": "Nikosh",
+        "count": 2
+      },
+      {
+        "true": "SolaimanLipi",
+        "pred": "Kalpurush",
+        "count": 2
+      },
+      {
+        "true": "AnmolUni",
+        "pred": "AnmolUniHeavy",
+        "count": 1
+      },
+      {
+        "true": "Chemmozhi Thendral",
+        "pred": "Mukta Malar",
+        "count": 1
+      },
+      {
+        "true": "Chemmozhi Thenee",
+        "pred": "Lohit Tamil Classical",
+        "count": 1
+      },
+      {
+        "true": "Chemmozhi Vaigai",
+        "pred": "Chemmozhi Thenee",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Azad",
+        "pred": "Ekushey Mohua",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Mohua",
+        "pred": "Ekushey Azad",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Punarbhaba",
+        "pred": "Jameel Noori Nastaleeq",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Saraswatii",
+        "pred": "Ekushey Punarbhaba",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Sharifa",
+        "pred": "Ekushey Punarbhaba",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Sharifa",
+        "pred": "Ekushey Godhuli",
+        "count": 1
+      },
+      {
+        "true": "Ekushey Sharifa",
+        "pred": "Sarai",
+        "count": 1
+      },
+      {
+        "true": "Mukti",
+        "pred": "SakalBharati",
+        "count": 1
+      },
+      {
+        "true": "Nikosh",
+        "pred": "Kalpurush",
+        "count": 1
+      }
+    ]
+  }
+}
