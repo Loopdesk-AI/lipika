@@ -49,6 +49,27 @@ The result dict also contains `grouped_predictions` (per-family, weights
 merged), `retrieval` (visually nearest families with cosine similarity), and
 calibrated `uncertain` / `match_quality` flags for open-set inputs.
 
+## Free hosted API (no model download)
+
+The [demo Space](https://huggingface.co/spaces/anilpai/lipika-demo) doubles as
+a free REST-ish API for prototypes and low-volume apps:
+
+```bash
+pip install gradio_client
+```
+
+```python
+from gradio_client import Client, handle_file
+
+client = Client("anilpai/lipika-demo")
+_, result = client.predict(handle_file("hindi_text.png"), api_name="/recognize")
+print(result["predictions"][0]["family"])
+```
+
+For production traffic, run the model yourself (`pip install lipika`) — CPU
+inference takes a few seconds per image. Runnable versions of both paths live
+in [`examples/`](examples/).
+
 ## Run the demo locally
 
 ```bash
