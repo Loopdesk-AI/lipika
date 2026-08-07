@@ -21,7 +21,7 @@ jobs:
           twine check dist/*
       - name: Install wheel (CPU torch)
         run: |
-          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchvision
           pip install --quiet dist/*.whl
       - name: Import smoke test
         run: |
