@@ -1,33 +1,65 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fontrecog"
-version = "0.1.0"
-description = "Indian font recognition: image -> font family + properties"
+name = "lipika"
+version = "2.4.0"
+description = "Lipika (लिपिका) — Indic font recognizer: image of text → font family, weight, script + hosted WOFF2 URL. 563 families, 13 scripts."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Anil Pai", email = "anilbpai@gmail.com" }]
 requires-python = ">=3.11"
-dependencies = [
-    "requests>=2.31",
-    "fonttools>=4.50",
-    "pandas>=2.1",
-    "tqdm>=4.66",
-    "pillow>=10.0",
+keywords = [
+    "font-recognition", "indic", "typography", "devanagari", "tamil",
+    "bengali", "telugu", "kannada", "malayalam", "ocr", "fonts",
 ]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+# Base install = ready for inference: Predictor.from_pretrained("loopdesk-ai/lipika")
+dependencies = [
+    "pillow>=10.0",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "torch>=2.9",
+    "timm>=1.0",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.20",
+]
+
+[project.urls]
+Homepage = "https://github.com/Loopdesk-AI/lipika"
+Model = "https://huggingface.co/loopdesk-ai/lipika"
+Demo = "https://huggingface.co/spaces/anilpai/lipika-demo"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"fontrecog.data" = ["resources/*.json"]
+
 [project.optional-dependencies]
+data = [
+    "requests>=2.31",
+    "fonttools>=4.50",
+    "tqdm>=4.66",
+]
 train = [
-    "torch>=2.9",
     "torchvision>=0.24",
-    "timm>=1.0",
+    "requests>=2.31",
+    "fonttools>=4.50",
+    "tqdm>=4.66",
 ]
 demo = [
     "gradio>=5.0",
 ]
-hf = [
-    "safetensors>=0.4",
-    "huggingface_hub>=0.20",
-]
+# kept for backward compatibility: safetensors + hf_hub are now base deps
+hf = []

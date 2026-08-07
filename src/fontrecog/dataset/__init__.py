@@ -1,4 +1,9 @@
-"""Synthetic dataset generation: manifest × text pools -> augmented crops."""
+"""Synthetic dataset generation: manifest × text pools -> augmented crops.
+
+``FontSampler``/``TextSampler`` are imported lazily (PEP 562): they pull the
+rendering stack (fontTools et al.), which the base ``lipika`` install doesn't
+ship — inference only needs ``labels``.
+"""
 
 from fontrecog.dataset.labels import (
     LabelSpace,
@@ -7,8 +12,6 @@ from fontrecog.dataset.labels import (
     weight_to_target,
     width_to_target,
 )
-from fontrecog.dataset.pools import TextSampler
-from fontrecog.dataset.synthesis import FontSampler
 
 __all__ = [
     "FontSampler",
@@ -19,3 +22,13 @@ __all__ = [
     "weight_to_target",
     "width_to_target",
 ]
+
+
+def __getattr__(name: str):
+    if name == "FontSampler":
+        from fontrecog.dataset.synthesis import FontSampler
+        return FontSampler
+    if name == "TextSampler":
+        from fontrecog.dataset.pools import TextSampler
+        return TextSampler
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

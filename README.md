@@ -22,12 +22,12 @@ plus visually-nearest alternatives from a retrieval index.
 ## Quick start
 
 ```bash
-pip install "fontrecog[hf] @ git+https://github.com/loopdesk-ai/lipika"
+pip install lipika
 ```
 
 ```python
 from PIL import Image
-from fontrecog.infer.predictor import Predictor
+from fontrecog.infer.predictor import Predictor  # package installs as `lipika`, imports as `fontrecog`
 
 p = Predictor.from_pretrained("loopdesk-ai/lipika")
 result = p.predict(Image.open("hindi_text.png"))
@@ -44,7 +44,7 @@ calibrated `uncertain` / `match_quality` flags for open-set inputs.
 ## Run the demo locally
 
 ```bash
-pip install -e ".[hf,demo]"
+pip install "lipika[demo]"
 python -m fontrecog.demo --repo loopdesk-ai/lipika   # Gradio on :7861
 ```
 
@@ -67,11 +67,11 @@ src/fontrecog/
   demo.py      Gradio app
 ```
 
-See [`plan.md`](plan.md) for the full build log (12 phases, v1 → v2.4).
+See [`plan.md`](https://github.com/Loopdesk-AI/lipika/blob/main/plan.md) for the full build log (12 phases, v1 → v2.4).
 
 ## License
 
-Code: [Apache-2.0](LICENSE). Model weights: Apache-2.0
+Code: [Apache-2.0](https://github.com/Loopdesk-AI/lipika/blob/main/LICENSE). Model weights: Apache-2.0
 ([model card](https://huggingface.co/loopdesk-ai/lipika)). Fonts referenced by
 the recognizer remain under their own licenses (OFL and similar); the model
 repo hosts only redistributable font files.
