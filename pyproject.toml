@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lipika"
-version = "2.4.0"
+version = "2.4.1"
 description = "Lipika (लिपिका) — Indic font recognizer: image of text → font family, weight, script + hosted WOFF2 URL. 563 families, 13 scripts."
 readme = "README.md"
 license = "Apache-2.0"

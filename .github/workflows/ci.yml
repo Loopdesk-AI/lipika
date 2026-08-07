@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build package
+        run: |
+          python -m pip install --quiet build twine
+          python -m build
+          twine check dist/*
+      - name: Install wheel (CPU torch)
+        run: |
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet dist/*.whl
+      - name: Import smoke test
+        run: |
+          python - <<'EOF'
+          from fontrecog.infer.predictor import Predictor
+          from fontrecog.model.net import FontNet
+          from fontrecog.data.legacy_encodings import CONVERTERS
+          from fontrecog.dataset import LabelSpace
+          assert "krutidev010" in CONVERTERS
+          print("imports OK")
+          EOF
+      - name: Model smoke test (downloads weights)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python - <<'EOF'
+          from PIL import Image
+          from fontrecog.infer.predictor import Predictor
+          p = Predictor.from_pretrained("loopdesk-ai/lipika", device="cpu")
+          img = Image.new("RGB", (256, 96), "white")
+          r = p.predict(img)
+          assert "predictions" in r
+          print("model OK:", r["script"])
+          EOF

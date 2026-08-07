@@ -116,7 +116,7 @@ def load_legacy_encodings(
     return enc
 
 
-def build_app(predictor: Predictor):
+def build_app(predictor: Predictor, examples: list[str] | None = None):
     import gradio as gr
 
     legacy_enc = load_legacy_encodings()
@@ -276,6 +276,8 @@ def build_app(predictor: Predictor):
                 with gr.Accordion("raw response (JSON)", open=False):
                     js = gr.JSON(show_label=False)
         inp.change(recognize, inp, [html, js])
+        if examples:
+            gr.Examples(examples=examples, inputs=inp, label="try an example")
     return demo
 
 

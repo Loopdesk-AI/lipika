@@ -14,6 +14,7 @@ plus visually-nearest alternatives from a retrieval index.
 
 - 📦 **PyPI**: [`pip install lipika`](https://pypi.org/project/lipika/)
 - 🤗 **Model**: [loopdesk-ai/lipika](https://huggingface.co/loopdesk-ai/lipika)
+- 📊 **Eval dataset**: [loopdesk-ai/lipika-eval](https://huggingface.co/datasets/loopdesk-ai/lipika-eval)
 - 🎨 **Demo**: [anilpai/lipika-demo](https://huggingface.co/spaces/anilpai/lipika-demo)
 
 ## What it does
