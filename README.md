@@ -7,7 +7,7 @@ family, weight, italic flag, and a hosted WOFF2 URL you can use immediately —
 plus visually-nearest alternatives from a retrieval index.
 
 - 🤗 **Model**: [loopdesk-ai/lipika](https://huggingface.co/loopdesk-ai/lipika)
-- 🎨 **Demo**: [loopdesk-ai/lipika-demo](https://huggingface.co/spaces/loopdesk-ai/lipika-demo)
+- 🎨 **Demo**: [anilpai/lipika-demo](https://huggingface.co/spaces/anilpai/lipika-demo)
 
 ## What it does
 
