@@ -464,6 +464,22 @@ class Predictor:
                 out = {k: v[:n] for k, v in out.items()}
         fam_probs = torch.softmax(out["family"], dim=1).mean(0).cpu()
         script_probs = torch.softmax(out["script"], dim=1).mean(0).cpu()
+        # Resolution-aware tempering (IndicSTR12 finding): sub-18px source
+        # glyphs are information-poor — LANCZOS upsampling feeds the model
+        # legible-looking mush and it reports 0.99 on coin-flip inputs.
+        # Temperature flattens confidence; argmax (accuracy) is unchanged.
+        low_res = None
+        lh_src = estimate_line_height(_flatten_alpha(img))
+        eff_px = min(lh_src, img.height) if lh_src else (
+            img.height if max(img.size) < 48 else None)
+        if eff_px is not None and eff_px < 18:
+            temp = min(18.0 / max(eff_px, 6.0), 3.0)
+            fam_probs = torch.softmax(
+                fam_probs.clamp_min(1e-9).log() / temp, dim=0)
+            script_probs = torch.softmax(
+                script_probs.clamp_min(1e-9).log() / temp, dim=0)
+            low_res = {"line_height_px": round(eff_px, 1),
+                       "temperature": round(temp, 2)}
         weight_os2 = target_to_weight(
             float(torch.sigmoid(out["weight"]).mean()))
         italic_p = float(torch.sigmoid(out["italic"]).mean())
@@ -576,6 +592,13 @@ class Predictor:
             resp["polarity_correction"] = polarity_correction
             resp["note"] = ("Light-on-dark text detected: results come from "
                             "the tone-inverted image.")
+        if low_res is not None:
+            resp["low_resolution"] = low_res
+            resp["uncertain"] = resp["uncertain"] or top_conf < 0.30
+            resp["note"] = ("Very small source text (~"
+                            f"{low_res['line_height_px']}px): confidence has "
+                            "been reduced — details that distinguish fonts "
+                            "are not resolvable at this size.")
         if script_correction is not None:
             resp["script_correction"] = script_correction
             resp["note"] = ("Stylized text detected (shadow/outline layers): "
