@@ -59,7 +59,8 @@ def train_remote(backbone: str = "convnextv2_tiny", steps: int = 20_000,
                  strength: float = 1.0, real_frac: float = 0.0,
                  init_from: str = "", latin_val: bool = False,
                  val_root: str = "data/val_shards",
-                 patience: int = 8) -> dict:
+                 patience: int = 8,
+                 real_root: str = "data/real_train") -> dict:
     import os
 
     os.chdir("/root")  # manifest/pool paths are repo-root-relative
@@ -70,7 +71,7 @@ def train_remote(backbone: str = "convnextv2_tiny", steps: int = 20_000,
         backbone=backbone, steps=steps, batch_size=batch_size, lr=lr,
         workers=workers, eval_every=eval_every, run_name=name,
         strength=strength, out_dir=f"/root/runs/{name}",
-        real_root="data/real_train" if real_frac > 0 else "",
+        real_root=real_root if real_frac > 0 else "",
         real_frac=real_frac,
         init_from=init_from,
         extra_val=["data/val_shards_latin"] if latin_val else None,
