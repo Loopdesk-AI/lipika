@@ -210,13 +210,17 @@ def train(cfg: TrainConfig) -> dict[str, float]:
             out = model(x, return_features=True)
             losses = compute_losses(out, y)
         if arc is not None:
-            # fp32 island: margin trig is unstable in bf16 near cos=±1
-            with torch.autocast(device.type, enabled=False):
-                arc_logits = arc(out["features"], y["family_idx"])
-                losses["arcface"] = torch.nn.functional.cross_entropy(
-                    arc_logits, y["family_idx"])
-            losses["total"] = (losses["total"]
-                               + cfg.arcface_weight * losses["arcface"])
+            # fp32 island: margin trig is unstable in bf16 near cos=±1.
+            # Script-only rows (family_idx -1) carry no family identity.
+            lab = y["family_idx"] >= 0
+            if bool(lab.any()):
+                with torch.autocast(device.type, enabled=False):
+                    arc_logits = arc(out["features"][lab],
+                                     y["family_idx"][lab])
+                    losses["arcface"] = torch.nn.functional.cross_entropy(
+                        arc_logits, y["family_idx"][lab])
+                losses["total"] = (losses["total"]
+                                   + cfg.arcface_weight * losses["arcface"])
         opt.zero_grad(set_to_none=True)
         scaler.scale(losses["total"]).backward()
         scaler.unscale_(opt)

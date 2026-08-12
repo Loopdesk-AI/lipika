@@ -79,6 +79,58 @@ def prep() -> None:
         print(f"  {lang:<10} {n:>6}  ({LANG_SCRIPT[lang]})")
 
 
+def prep_train(min_h: int = 14) -> None:
+    """Materialize script-only TRAINING crops (family="" -> family_idx -1).
+
+    224² letterboxed JPEGs + labels.csv in the real_train schema, consumed
+    via SynthDataset real_root="data/real_train,data/real_indicstr12/train".
+    Crops scored by the eval harness (scores.csv) are excluded so the
+    benchmark stays untouched; sub-min_h crops are dropped as noise.
+    """
+    from PIL import Image
+
+    scored = set()
+    if (ROOT / "scores.csv").exists():
+        with open(ROOT / "scores.csv") as fh:
+            scored = {r["image"] for r in csv.DictReader(fh)}
+    out = ROOT / "train"
+    (out / "images").mkdir(parents=True, exist_ok=True)
+    with open(LABELS) as fh:
+        rows = list(csv.DictReader(fh))
+    kept, out_rows = 0, []
+    for r in rows:
+        if r["image"] in scored:
+            continue
+        src = ROOT / r["image"]
+        try:
+            img = Image.open(src).convert("RGB")
+        except Exception:
+            continue
+        w, h = img.size
+        if h < min_h or w * h < 1200:
+            continue
+        side = max(w, h)
+        canvas = Image.new("RGB", (side, side),
+                           img.getpixel((0, 0)))
+        canvas.paste(img, ((side - w) // 2, (side - h) // 2))
+        canvas = canvas.resize((224, 224), Image.BICUBIC)
+        name = f"{r['language']}_{Path(r['image']).name}"
+        canvas.save(out / "images" / name, "JPEG", quality=92)
+        out_rows.append({"image": name, "family": "", "script": r["script"],
+                         "weight": "", "width": "", "italic": ""})
+        kept += 1
+    with open(out / "labels.csv", "w", newline="") as fh:
+        w_ = csv.DictWriter(fh, fieldnames=["image", "family", "script",
+                                            "weight", "width", "italic"])
+        w_.writeheader()
+        w_.writerows(out_rows)
+    by_script = Counter(r["script"] for r in out_rows)
+    print(f"{kept} training crops -> {out} (excluded {len(scored)} eval, "
+          f"dropped {len(rows) - len(scored) - kept} tiny/broken)")
+    for s, n in sorted(by_script.items()):
+        print(f"  {s:<14} {n:>6}")
+
+
 def score(per_lang: int, seed: int, repo: str) -> None:
     from PIL import Image
 
@@ -156,13 +208,15 @@ def report() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("stage", choices=["prep", "score", "report"])
+    ap.add_argument("stage", choices=["prep", "prep-train", "score", "report"])
     ap.add_argument("--per-lang", type=int, default=150)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--repo", default="loopdesk-ai/lipika")
     args = ap.parse_args()
     if args.stage == "prep":
         prep()
+    elif args.stage == "prep-train":
+        prep_train()
     elif args.stage == "score":
         score(args.per_lang, args.seed, args.repo)
     else:

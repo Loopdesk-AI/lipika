@@ -41,7 +41,8 @@ ckpt_vol = modal.Volume.from_name("fontrecog-ckpt", create_if_missing=True)
 
 DATA_DIRS = ["fonts", "corpus/pools", "manifest", "val_shards",
              "val_shards_latin", "real_train", "val_shards_v23",
-             "val_smallpx", "val_shards_v24", "val_shards_v25"]
+             "val_smallpx", "val_shards_v24", "val_shards_v25",
+             "real_indicstr12/train"]
 
 
 @app.function(

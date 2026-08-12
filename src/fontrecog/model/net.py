@@ -104,13 +104,31 @@ class FontNet(nn.Module):
 
 def compute_losses(out: dict[str, torch.Tensor], y: dict[str, torch.Tensor],
                    label_smoothing: float = 0.1) -> dict[str, torch.Tensor]:
-    """Per-head losses + weighted 'total' (per-head logging is B14)."""
+    """Per-head losses + weighted 'total' (per-head logging is B14).
+
+    Rows with family_idx == -1 are script-only supervision (real photos
+    with a known script but no font ground truth, e.g. IndicSTR12):
+    family/weight/italic losses are masked; only the script head learns.
+    """
+    fam_idx = y["family_idx"]
+    labeled = fam_idx >= 0
+    zero = out["family"].sum() * 0.0  # keeps graph/dtype when batch is all-masked
+
+    def _masked(loss_fn):
+        if bool(labeled.all()):
+            return loss_fn(slice(None))
+        if not bool(labeled.any()):
+            return zero
+        return loss_fn(labeled)
+
     losses = {
-        "family": F.cross_entropy(out["family"], y["family_idx"],
-                                  label_smoothing=label_smoothing),
+        "family": _masked(lambda m: F.cross_entropy(
+            out["family"][m], fam_idx[m], label_smoothing=label_smoothing)),
         "script": F.cross_entropy(out["script"], y["script_idx"]),
-        "weight": F.smooth_l1_loss(torch.sigmoid(out["weight"]), y["weight"]),
-        "italic": F.binary_cross_entropy_with_logits(out["italic"], y["italic"]),
+        "weight": _masked(lambda m: F.smooth_l1_loss(
+            torch.sigmoid(out["weight"][m]), y["weight"][m])),
+        "italic": _masked(lambda m: F.binary_cross_entropy_with_logits(
+            out["italic"][m], y["italic"][m])),
     }
     losses["total"] = sum(LOSS_WEIGHTS[k] * losses[k] for k in LOSS_WEIGHTS)
     return losses
