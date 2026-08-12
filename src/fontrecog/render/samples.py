@@ -18,6 +18,7 @@ SAMPLES: dict[str, list[str]] = {
     "perso_arabic": ["جامعہ تہذیب", "علم و ادب", "تخلیقی صلاحیت"],
     "ol_chiki": ["ᱚᱞ ᱪᱤᱠᱤ", "ᱥᱟᱱᱛᱟᱲᱤ ᱯᱟᱹᱨᱥᱤ"],
     "meetei_mayek": ["ꯃꯤꯇꯩ ꯃꯌꯦꯛ", "ꯏꯝꯐꯥꯜ ꯃꯅꯤꯄꯨꯔ"],
+    "syloti_nagri": ["ꠍꠤꠟꠐꠤ ꠘꠣꠉꠞꠤ", "ꠛꠣꠋꠟꠣꠖꠦꠡꠞ ꠝꠣꠔ", "ꠢꠤꠡꠣꠛꠦ ꠟꠣꠉꠤ"],
 }
 
 RTL_SCRIPTS = {"perso_arabic"}

@@ -17,6 +17,10 @@ TARGET_SUBSETS = {
     "malayalam": "malayalam",
     "ol-chiki": "ol_chiki",
     "meetei-mayek": "meetei_mayek",
+    # v2.4 corpus sweep 2 (2026-08-12): Sylheti (Syloti Nagri) — syl.wikipedia
+    # is live for text pools. Chakma/Lepcha/Limbu/Saurashtra/Newa/Tirhuta
+    # deferred: GF hosts single Noto families but no Wikipedia text source.
+    "syloti-nagri": "syloti_nagri",
 }
 
 # Urdu/Kashmiri/Sindhi use the Arabic subset tag on Google Fonts. Pulling the
@@ -26,6 +30,16 @@ URDU_FAMILY_ALLOWLIST = {
     "Noto Nastaliq Urdu",
     "Gulzar",
     "Noto Naskh Arabic",  # standard Naskh used for Urdu/Sindhi body text
+    # v2.4 sweep 2: Urdu-capable Naskh/Ruqaa/Nastaliq-adjacent faces on GF
+    # (SIL + Boutros lineages). Widens perso_arabic from 8 fams. Alkalami,
+    # Amiri Quran, Ruwudu were tried and dropped: no Urdu letters (ہ ٹ ڈ ڑ).
+    "Amiri",
+    "Aref Ruqaa",
+    "Aref Ruqaa Ink",
+    "Lateef",
+    "Harmattan",
+    "Rakkas",
+    "Markazi Text",
 }
 
 # Unicode block ranges per script key, used for cmap coverage verification
@@ -47,6 +61,7 @@ SCRIPT_BLOCKS = {
     "perso_arabic": [(0x0600, 0x06FF), (0x0750, 0x077F)],
     "ol_chiki": [(0x1C50, 0x1C7F)],
     "meetei_mayek": [(0xABC0, 0xABFF), (0xAAE0, 0xAAFF)],
+    "syloti_nagri": [(0xA800, 0xA82F)],
 }
 
 # Minimum number of encoded codepoints inside the block(s) for a font to count
@@ -65,6 +80,7 @@ SCRIPT_MIN_CODEPOINTS = {
     "perso_arabic": 60,
     "ol_chiki": 30,
     "meetei_mayek": 30,
+    "syloti_nagri": 25,  # block holds ~45 chars total
 }
 
 GF_METADATA_URL = "https://fonts.google.com/metadata/fonts"
@@ -92,6 +108,7 @@ SCRIPT_WIKI_LANGS = {
     "perso_arabic": ["ur"],
     "ol_chiki": ["sat"],
     "meetei_mayek": ["mni"],
+    "syloti_nagri": ["syl"],
 }
 
 # Native digit sets (index == value) for synthetic numeral strings. Real-world
@@ -110,6 +127,8 @@ SCRIPT_DIGITS = {
     "perso_arabic": "۰۱۲۳۴۵۶۷۸۹",
     "ol_chiki": "᱐᱑᱒᱓᱔᱕᱖᱗᱘᱙",
     "meetei_mayek": "꯰꯱꯲꯳꯴꯵꯶꯷꯸꯹",
+    # Syloti Nagri has no native digit block; Sylheti text uses Bengali digits.
+    "syloti_nagri": "০১২৩৪৫৬৭৮৯",
 }
 
 WIKI_API_URL = "https://{lang}.wikipedia.org/w/api.php"

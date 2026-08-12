@@ -152,6 +152,8 @@ def main() -> None:
     print(f"{'script':<14} {'types':>7} {'tokens':>9} {'trainW':>7} {'valW':>6} "
           f"{'trainB':>7} {'valB':>6}")
     for script in sorted(SCRIPT_BLOCKS):
+        if script not in SCRIPT_WIKI_LANGS:
+            continue  # e.g. latin: pool built from a wordlist, not wiki text
         m = build_script_pool(script, args.top_words, args.top_bigrams)
         print(f"{script:<14} {m['word_types_seen']:>7} {m['word_tokens_seen']:>9} "
               f"{m['train_words']:>7} {m['val_words']:>6} "

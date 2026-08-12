@@ -265,7 +265,74 @@ EXTRA_SOURCES: dict[str, dict] = {
         "source": "tn_chemmozhi",
         "source_page": "https://github.com/eegarai/tamil-unicode-fonts",
     },
+    # --- v2.4 corpus sweep 2 (2026-08-12) ---
+    "ova_olchiki": {
+        # Odisha Virtual Academy (govt) free Santali/Ol Chiki pack:
+        # Jaherera + Marangburu families, 10 styles. License page states free
+        # public distribution; hostable=false until wording is verified.
+        # insecure_ok: gov site serves an incomplete TLS chain (missing
+        # intermediate); payload is still TTF-validated by fontTools.
+        "urls": ["https://tools.ova.gov.in/assets/santali_fonts.zip"],
+        "insecure_ok": True,
+        "include": r"(?i)\.ttf$",
+        "scripts": ["ol_chiki"],
+        "license": "free (Odia Virtual Academy, Govt of Odisha)",
+        "hostable": False,
+        "source": "ova_gov_in",
+        "source_page": "https://tools.ova.gov.in/olchiki-fonts-en.html",
+    },
+    "font_uniol": {
+        "urls": ["https://github.com/mitradranirban/font-uniol/releases/download/2.001/UniOl-2.001.zip"],
+        "include": r"(?i)\.ttf$",
+        "scripts": ["ol_chiki"], "license": "OFL", "source": "font_uniol",
+        "source_page": "https://github.com/mitradranirban/font-uniol",
+    },
+    "lipipra": {
+        "files": ["https://raw.githubusercontent.com/abhimm5/Lipipra-font/main/fonts/ttf/lipipragatuchhi-Regular.ttf"],
+        "scripts": ["odia"], "license": "OFL", "source": "lipipra",
+        "source_page": "https://github.com/abhimm5/Lipipra-font",
+    },
 }
+
+# RIT — Rachana Institute of Typography (rachana.org.in), all OFL. Distinct
+# from the SMC pack (smc_* keys). CI artifact zips per tagged release carry
+# fonts/ttf/*.ttf. Display styles (Chingam/Karuna/Keram/Ala/Indira/...) help
+# the display-OOD gap; MeeraNew/RIT-Rachana/Sundar are text faces.
+_RIT = "https://gitlab.com/rit-fonts/{proj}/-/jobs/artifacts/{tag}/download?job=build-tag"
+RIT_PROJECTS = {
+    # key suffix -> (gitlab project, release tag, category)
+    "ala": ("Ala", "1.0", "DISPLAY"),
+    "bahadur": ("Bahadur", "1.0", "DISPLAY"),
+    "chingam": ("chingam", "1.2.1", "DISPLAY"),
+    "ezhuthu": ("ezhuthu", "1.5.2", "HANDWRITING"),
+    "indira": ("Indira", "1.0", "DISPLAY"),
+    "karuna": ("karuna", "1.2.2", "DISPLAY"),
+    "keram": ("Keram", "1.0", "DISPLAY"),
+    "kutty": ("Kutty", "1.3.2", "HANDWRITING"),
+    "lasya": ("Lasya", "1.0", "DISPLAY"),
+    "lekha": ("Lekha", "1.0", "DISPLAY"),
+    "meeranew": ("MeeraNew", "1.6.2", "SANS_SERIF"),
+    "panmana": ("Panmana", "1.4.3", "SANS_SERIF"),
+    "keraleeyam": ("rit-keraleeyam", "3.2.2", "DISPLAY"),
+    "rachana": ("RIT-Rachana", "1.5.2", "SERIF"),
+    "unny": ("RIT-Unny", "1.0.1", "DISPLAY"),
+    "uroob": ("rit-uroob", "3.0", "SANS_SERIF"),
+    "sundar": ("Sundar", "2.3.1", "SANS_SERIF"),
+    "thaara": ("Thaara", "1.0", "DISPLAY"),
+    "tnjoy": ("tnjoy", "1.6.2", "SERIF"),
+}
+for _k, (_proj, _tag, _cat) in RIT_PROJECTS.items():
+    EXTRA_SOURCES[f"rit_{_k}"] = {
+        "urls": [_RIT.format(proj=_proj, tag=_tag)],
+        "include": r"(?i)ttf/.*\.ttf$",
+        "exclude": r"(?i)(\[|vf|variable)",
+        "scripts": ["malayalam"], "license": "OFL", "source": "rit",
+        "category": _cat,
+        "source_page": f"https://gitlab.com/rit-fonts/{_proj}",
+    }
+# RIT Unny is a Latin-only display face (0 Malayalam cps) despite the
+# collection focus; let cmap detection assign its script.
+EXTRA_SOURCES["rit_unny"]["scripts"] = "auto"
 
 # archive.org hindi-all-in-one-fonts / Hindi-Fonts-Unicode.zip — mixed-license
 # Unicode Devanagari pack. Per-file curation (2026-08-05): GF families in the
@@ -354,13 +421,14 @@ UA = {"User-Agent": "Mozilla/5.0 (fontrecog corpus builder)"}
 UA_CLI = {"User-Agent": "curl/8.6.0"}
 
 
-def _fetch(urls: list[str]) -> bytes:
+def _fetch(urls: list[str], insecure_ok: bool = False) -> bytes:
     last: Exception | None = None
     for url in urls:
         headers = UA_CLI if "sourceforge.net" in url else UA
         for attempt in range(3):
             try:
-                resp = requests.get(url, timeout=300, headers=headers)
+                resp = requests.get(url, timeout=300, headers=headers,
+                                    verify=not insecure_ok)
                 resp.raise_for_status()
                 if len(resp.content) < 1024:
                     raise ValueError(f"suspiciously small payload ({len(resp.content)}B)")
@@ -419,10 +487,10 @@ def ingest_source(key: str, src: dict, out_dir: Path) -> int:
     pairs = []
     if "files" in src:
         for url in src["files"]:
-            payload = _fetch([url])
+            payload = _fetch([url], src.get("insecure_ok", False))
             pairs.extend(_iter_archive_fonts(payload, url, None))
     else:
-        payload = _fetch(src["urls"])
+        payload = _fetch(src["urls"], src.get("insecure_ok", False))
         pairs = list(_iter_archive_fonts(payload, src["urls"][0],
                                          src.get("include"), src.get("exclude")))
     count = 0
@@ -434,6 +502,8 @@ def ingest_source(key: str, src: dict, out_dir: Path) -> int:
     for fname, data in pairs:
         font = TTFont(io.BytesIO(data), lazy=True, fontNumber=0)
         family = src.get("family") or name_record(font, 16, 1) or Path(fname).stem
+        if not slugify(family):  # non-Latin name record (e.g. Malayalam); fall back
+            family = name_record(font, 1) or Path(fname).stem
         font.close()
         scripts = src["scripts"]
         if scripts == "auto":
