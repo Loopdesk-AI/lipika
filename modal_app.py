@@ -14,6 +14,7 @@ Runs without it just log to stdout (loop.py checks the env var).
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -47,7 +48,7 @@ DATA_DIRS = ["fonts", "corpus/pools", "manifest", "val_shards",
 
 @app.function(
     image=image,
-    gpu="L4",
+    gpu=os.environ.get("FONTRECOG_GPU", "L4"),  # override per launch, e.g. A100-40GB for base backbones
     cpu=8.0,  # synthesis workers are the bottleneck, not the GPU
     volumes={"/root/data": data_vol, "/root/runs": ckpt_vol},
     secrets=[modal.Secret.from_name("wandb-secret")],

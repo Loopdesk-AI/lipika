@@ -27,6 +27,7 @@ import torch.nn.functional as F
 
 BACKBONES = {
     "convnextv2_tiny": "convnextv2_tiny.fcmae_ft_in22k_in1k",
+    "convnextv2_base": "convnextv2_base.fcmae_ft_in22k_in1k",
     "effnetv2_s": "tf_efficientnetv2_s.in21k_ft_in1k",
     "dinov2_vits14": "vit_small_patch14_dinov2.lvd142m",
     "resnet18": "resnet18.a1_in1k",   # cheap floor (Lens datapoint)
