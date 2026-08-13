@@ -131,7 +131,7 @@ def prep_train(min_h: int = 14) -> None:
         print(f"  {s:<14} {n:>6}")
 
 
-def score(per_lang: int, seed: int, repo: str) -> None:
+def score(per_lang: int, seed: int, repo: str, run: str | None = None) -> None:
     from PIL import Image
 
     from fontrecog.infer.predictor import Predictor
@@ -146,7 +146,12 @@ def score(per_lang: int, seed: int, repo: str) -> None:
     for lang, rs in sorted(by_lang.items()):
         sample += rng.sample(rs, min(per_lang, len(rs)))
 
-    pred = Predictor.from_pretrained(repo)
+    if run:
+        from pathlib import Path as _P
+        rd = _P(run)
+        pred = Predictor(rd / "best.pt", rd / "label_map.json")
+    else:
+        pred = Predictor.from_pretrained(repo)
     out_rows = []
     for i, r in enumerate(sample):
         try:
@@ -212,13 +217,15 @@ def main() -> None:
     ap.add_argument("--per-lang", type=int, default=150)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--repo", default="loopdesk-ai/lipika")
+    ap.add_argument("--run", default=None,
+                    help="score with a local run dir instead of the HF repo")
     args = ap.parse_args()
     if args.stage == "prep":
         prep()
     elif args.stage == "prep-train":
         prep_train()
     elif args.stage == "score":
-        score(args.per_lang, args.seed, args.repo)
+        score(args.per_lang, args.seed, args.repo, args.run)
     else:
         report()
 
