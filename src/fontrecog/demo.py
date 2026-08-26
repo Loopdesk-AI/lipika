@@ -116,7 +116,8 @@ def load_legacy_encodings(
     return enc
 
 
-def build_app(predictor: Predictor, examples: list[str] | None = None):
+def build_app(predictor: Predictor, examples: list[str] | None = None,
+              searcher=None):
     import gradio as gr
 
     legacy_enc = load_legacy_encodings()
@@ -269,15 +270,42 @@ def build_app(predictor: Predictor, examples: list[str] | None = None):
                     "*लिपिका — the scribe.* Upload an image of Indian-script "
                     "text → font family, properties, and hosted WOFF2 URLs. "
                     "By [Loopdesk](https://huggingface.co/loopdesk-ai).")
-        with gr.Row():
-            inp = gr.Image(type="pil", label="text image")
-            with gr.Column():
-                html = gr.HTML(label="predictions")
-                with gr.Accordion("raw response (JSON)", open=False):
-                    js = gr.JSON(show_label=False)
-        inp.change(recognize, inp, [html, js])
-        if examples:
-            gr.Examples(examples=examples, inputs=inp, label="try an example")
+        with gr.Tab("Recognize"):
+            with gr.Row():
+                inp = gr.Image(type="pil", label="text image")
+                with gr.Column():
+                    html = gr.HTML(label="predictions")
+                    with gr.Accordion("raw response (JSON)", open=False):
+                        js = gr.JSON(show_label=False)
+            inp.change(recognize, inp, [html, js])
+            if examples:
+                gr.Examples(examples=examples, inputs=inp,
+                            label="try an example")
+        if searcher is not None:
+            scripts = sorted({s for i in range(len(searcher.scripts))
+                              for s in [searcher.scripts[i]]})
+            with gr.Tab("Search by description"):
+                gr.Markdown("Describe the font you want in plain English "
+                            "(fontclip-indic).")
+                with gr.Row():
+                    q = gr.Textbox(label="description",
+                                   placeholder="a heavy round Devanagari "
+                                               "font for posters")
+                    sc = gr.Dropdown(["any"] + scripts, value="any",
+                                     label="script")
+                    leg = gr.Checkbox(value=False,
+                                      label="include legacy (90s DTP) fonts")
+                out = gr.JSON(label="matches")
+
+                def do_search(text: str, script: str, legacy: bool):
+                    if not text.strip():
+                        return []
+                    return searcher.search(
+                        text, k=10,
+                        script=None if script == "any" else script,
+                        include_legacy=legacy)
+
+                q.submit(do_search, [q, sc, leg], out)
     return demo
 
 
@@ -286,6 +314,8 @@ def main() -> None:
     ap.add_argument("--run", default=None, help="local run dir (best.pt + label_map.json)")
     ap.add_argument("--repo", default=None, help="HF Hub repo id, e.g. loopdesk-ai/lipika")
     ap.add_argument("--port", type=int, default=7860)
+    ap.add_argument("--fontclip-index", default=None,
+                    help="fontclip index.npz to enable the search tab")
     args = ap.parse_args()
 
     if args.repo:
@@ -293,7 +323,11 @@ def main() -> None:
     else:
         run = Path(args.run or "runs/smoke-l4")
         predictor = Predictor(run / "best.pt", run / "label_map.json")
-    build_app(predictor).launch(server_port=args.port)
+    searcher = None
+    if args.fontclip_index:
+        from fontrecog.fontclip.search import FontClipSearcher
+        searcher = FontClipSearcher(Path(args.fontclip_index))
+    build_app(predictor, searcher=searcher).launch(server_port=args.port)
 
 
 if __name__ == "__main__":
