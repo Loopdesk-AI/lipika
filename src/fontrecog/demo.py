@@ -61,6 +61,40 @@ RETR_CARD = """
   <div style="font-size:0.72em; color:#555; margin-top:2px;">{sim:.0%} similar</div>
 </div>"""
 
+# Result card for text→font search: sample rendered in the hosted WOFF2
+# (or specimen-image fallback), attribute chips, similarity bar.
+SEARCH_CARD = """
+<div style="border:{border}; border-radius:10px; padding:12px 16px; margin:8px 0; background:#fff; color:#222;">
+  {face}
+  <div style="display:flex; justify-content:space-between; align-items:baseline;">
+    <b style="font-size:1.05em;">{rank}. {family}</b>
+    <span style="font-weight:600;" title="cosine similarity to your description">{score:.3f}</span>
+  </div>
+  <div style="height:5px; background:#e4e4e4; border-radius:3px; margin:6px 0 2px;">
+    <div style="width:{pct:.0f}%; height:5px; background:#0ea5a3; border-radius:3px;"></div>
+  </div>
+  {sample}
+  <div style="margin:6px 0 2px;">{chips}</div>
+  <div style="color:#777; font-size:0.8em;">{meta}</div>
+</div>"""
+
+SEARCH_CHIP = ("<span style='background:#e6f4f4; color:#0b6e6c; "
+               "border-radius:10px; padding:2px 9px; font-size:0.75em; "
+               "margin-right:5px; white-space:nowrap;'>{}</span>")
+
+SEARCH_EXAMPLES = [
+    ["a very heavy Devanagari font for posters", "devanagari", False],
+    ["a thin delicate Bengali font", "bengali", False],
+    ["a round playful Tamil font", "tamil", False],
+    ["a calligraphic Malayalam font", "malayalam", False],
+    ["an elegant serif Kannada font", "kannada", False],
+    ["a friendly rounded Gurmukhi font", "gurmukhi", False],
+    ["a retro 90s desktop-publishing Hindi font", "devanagari", True],
+]
+
+SPECIMEN_URL = ("https://huggingface.co/loopdesk-ai/lipika-fontclip"
+                "/resolve/main/specimens/{}.png")
+
 SAMPLE_BY_SCRIPT = {
     "latin": "Sphinx Aa Gg Rr",
     "devanagari": "देवनागरी अआइई", "bengali": "বাংলা অআইঈ",
@@ -266,10 +300,14 @@ def build_app(predictor: Predictor, examples: list[str] | None = None,
         return "".join(cards), raw
 
     with gr.Blocks(title="Lipika — Indic Font Recognizer") as demo:
-        gr.Markdown("# Lipika — Indic Font Recognizer\n"
-                    "*लिपिका — the scribe.* Upload an image of Indian-script "
-                    "text → font family, properties, and hosted WOFF2 URLs. "
-                    "By [Loopdesk](https://huggingface.co/loopdesk-ai).")
+        gr.Markdown("# Lipika — Indic Font Intelligence\n"
+                    "*लिपिका — the scribe.* **Recognize**: upload an image "
+                    "of Indian-script text → font family, properties, and "
+                    "hosted WOFF2 URLs. **Search**: describe a font in "
+                    "English → matching families "
+                    "([fontclip-indic](https://huggingface.co/loopdesk-ai/"
+                    "lipika-fontclip)). By "
+                    "[Loopdesk](https://huggingface.co/loopdesk-ai).")
         with gr.Tab("Recognize"):
             with gr.Row():
                 inp = gr.Image(type="pil", label="text image")
@@ -282,30 +320,124 @@ def build_app(predictor: Predictor, examples: list[str] | None = None,
                 gr.Examples(examples=examples, inputs=inp,
                             label="try an example")
         if searcher is not None:
-            scripts = sorted({s for i in range(len(searcher.scripts))
-                              for s in [searcher.scripts[i]]})
+            scripts = sorted(set(searcher.scripts))
             with gr.Tab("Search by description"):
-                gr.Markdown("Describe the font you want in plain English "
-                            "(fontclip-indic).")
+                gr.Markdown(
+                    "Describe the font you want in plain English — "
+                    "**fontclip-indic** ranks all catalog families by how "
+                    "well they match. Previews render in the actual font "
+                    "(hosted WOFF2).")
                 with gr.Row():
-                    q = gr.Textbox(label="description",
+                    q = gr.Textbox(label="description", scale=4,
                                    placeholder="a heavy round Devanagari "
                                                "font for posters")
+                    btn = gr.Button("Search", variant="primary", scale=1)
+                with gr.Row():
                     sc = gr.Dropdown(["any"] + scripts, value="any",
                                      label="script")
-                    leg = gr.Checkbox(value=False,
-                                      label="include legacy (90s DTP) fonts")
-                out = gr.JSON(label="matches")
+                    kk = gr.Slider(3, 20, value=10, step=1,
+                                   label="results")
+                    leg = gr.Checkbox(
+                        value=False,
+                        label="include legacy (90s DTP) fonts",
+                        info="326 non-Unicode Kruti Dev/DevLys-era "
+                             "families, hidden by default")
+                shtml = gr.HTML()
+                with gr.Accordion("raw response (JSON)", open=False):
+                    sjs = gr.JSON(show_label=False)
 
-                def do_search(text: str, script: str, legacy: bool):
-                    if not text.strip():
-                        return []
-                    return searcher.search(
-                        text, k=10,
+                def _search_sample(fam: str, res: dict, i: int) -> tuple:
+                    """(face_css, sample_div) — WOFF2 render, converted
+                    legacy text, or specimen-image fallback."""
+                    m = searcher.meta[fam]
+                    weight = {"heavy": 800, "light": 300}.get(
+                        res["matched_face"], 400)
+                    url = predictor.urls.lookup(
+                        fam, res["matched_script"], weight, False)
+                    enc = m.get("encoding")
+                    if url and url.get("woff2_url"):
+                        if enc and enc in CONVERTERS:
+                            text = _html.escape(
+                                convert("देवनागरी अआइई", enc))
+                        else:
+                            text = (SAMPLE_BY_SUBSET.get(
+                                url["hosted_subset"])
+                                or SAMPLE_BY_SCRIPT.get(
+                                    res["matched_script"], "Aa"))
+                        face = (f'<style>@font-face {{ font-family: '
+                                f'"sf{i}"; src: url("{url["woff2_url"]}") '
+                                f'format("woff2"); }}</style>')
+                        sample = (f'<div style="font-family:\'sf{i}\'; '
+                                  f'font-size:2.1em; line-height:1.6; '
+                                  f'margin:4px 0 2px; overflow:hidden;">'
+                                  f'{text}</div>')
+                        return face, sample
+                    spec = SPECIMEN_URL.format(
+                        fam.replace(" ", "_"))
+                    sample = (f'<img src="{spec}" alt="{_html.escape(fam)} '
+                              f'specimen" style="max-width:100%; '
+                              f'max-height:56px; margin:6px 0 2px; '
+                              f'border-radius:4px;" '
+                              f'onerror="this.style.display=\'none\'">')
+                    return "", sample
+
+                def do_search(text: str, script: str, k: int,
+                              legacy: bool):
+                    if not text or not text.strip():
+                        return "", {}
+                    stats = searcher.search_with_stats(
+                        text, k=int(k),
                         script=None if script == "any" else script,
                         include_legacy=legacy)
+                    results = stats["results"]
+                    filt = [] if script == "any" else [f"script: {script}"]
+                    filt.append("legacy included" if legacy
+                                else "legacy excluded")
+                    head = (f"<p style='padding:6px 10px;"
+                            f"background:#e6f4f4; border-radius:6px'>"
+                            f"🔎 <b>{stats['n_candidates']} families "
+                            f"matched</b> ({', '.join(filt)}) — showing "
+                            f"top {stats['n_shown']}.</p>")
+                    if not results:
+                        return (head + "<p>No families in this filter — "
+                                "try another script or include legacy "
+                                "fonts.</p>", stats)
+                    top_s = max(results[0]["score"], 1e-6)
+                    cards = [head]
+                    for i, r in enumerate(results, 1):
+                        fam = r["family"]
+                        attrs = searcher.meta[fam].get("attrs", {})
+                        strong = sorted(
+                            ((a, v) for a, v in attrs.items() if v >= 60),
+                            key=lambda x: -x[1])[:4]
+                        chips = "".join(
+                            SEARCH_CHIP.format(f"{a} {v:.0f}")
+                            for a, v in strong) or (
+                            SEARCH_CHIP.format("no strong attributes"))
+                        face, sample = _search_sample(fam, r, i)
+                        meta_bits = [
+                            f"matched {r['matched_script']} · "
+                            f"{r['matched_face']} face",
+                            "scripts: " + ", ".join(r["scripts"])]
+                        cards.append(SEARCH_CARD.format(
+                            face=face, rank=i,
+                            family=_html.escape(fam),
+                            score=r["score"],
+                            pct=100 * r["score"] / top_s,
+                            sample=sample, chips=chips,
+                            border=("2px solid #0ea5a3" if i == 1
+                                    else "1px solid #ccc"),
+                            meta=" · ".join(meta_bits)))
+                    return "".join(cards), stats
 
-                q.submit(do_search, [q, sc, leg], out)
+                btn.click(do_search, [q, sc, kk, leg], [shtml, sjs])
+                q.submit(do_search, [q, sc, kk, leg], [shtml, sjs])
+                gr.Examples(examples=SEARCH_EXAMPLES,
+                            inputs=[q, sc, leg],
+                            fn=lambda t, s, l: do_search(t, s, 10, l),
+                            outputs=[shtml, sjs],
+                            run_on_click=True, cache_examples=False,
+                            label="try a description")
     return demo
 
 
@@ -316,6 +448,8 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--fontclip-index", default=None,
                     help="fontclip index.npz to enable the search tab")
+    ap.add_argument("--fontclip-ckpt", default=None,
+                    help="local LoRA adapter dir (overrides index meta)")
     args = ap.parse_args()
 
     if args.repo:
@@ -326,7 +460,8 @@ def main() -> None:
     searcher = None
     if args.fontclip_index:
         from fontrecog.fontclip.search import FontClipSearcher
-        searcher = FontClipSearcher(Path(args.fontclip_index))
+        searcher = FontClipSearcher(Path(args.fontclip_index),
+                                    ckpt=args.fontclip_ckpt)
     build_app(predictor, searcher=searcher).launch(server_port=args.port)
 
 

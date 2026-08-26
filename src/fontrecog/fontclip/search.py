@@ -76,6 +76,8 @@ def build_index(ckpt: str | None, model_id: str, records: Path,
                           for role, r in pick_files(by_fam[f])},
                 "legacy": any(r["encoding"] != "unicode"
                               for r in by_fam[f]),
+                "encoding": next((r["encoding"] for r in by_fam[f]
+                                  if r["encoding"] != "unicode"), None),
                 "scripts": sorted({s for r in by_fam[f]
                                    for s in r["scripts"]})}
             for f in sorted(by_fam)}
@@ -125,6 +127,14 @@ class FontClipSearcher:
         """Legacy (non-Unicode 90s DTP) families are opt-in: they are
         numerous (100+ Kruti Dev/DevLys variants) and flood stylistic
         queries when included by default."""
+        return self.search_with_stats(query, k, script,
+                                      include_legacy)["results"]
+
+    def search_with_stats(self, query: str, k: int = 10,
+                          script: str | None = None,
+                          include_legacy: bool = False) -> dict:
+        """Like search(), plus how many families were in the filtered
+        candidate pool ({"results", "n_candidates", "n_shown"})."""
         import torch
         import torch.nn.functional as F
 
@@ -144,10 +154,12 @@ class FontClipSearcher:
             if fam not in best or s > best[fam][0]:
                 best[fam] = (s, self.scripts[i], self.roles[i])
         ranked = sorted(best.items(), key=lambda x: -x[1][0])[:k]
-        return [{"family": f, "score": round(s, 4), "matched_script": sc,
-                 "matched_face": role,
-                 "scripts": self.meta[f]["scripts"]}
-                for f, (s, sc, role) in ranked]
+        results = [{"family": f, "score": round(s, 4),
+                    "matched_script": sc, "matched_face": role,
+                    "scripts": self.meta[f]["scripts"]}
+                   for f, (s, sc, role) in ranked]
+        return {"results": results, "n_candidates": len(best),
+                "n_shown": len(results)}
 
 
 def main() -> None:

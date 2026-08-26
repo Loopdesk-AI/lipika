@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lipika"
-version = "2.4.1"
-description = "Lipika (लिपिका) — Indic font recognizer: image of text → font family, weight, script + hosted WOFF2 URL. 563 families, 13 scripts."
+version = "2.5.0"
+description = "Lipika (लिपिका) — Indic font intelligence: recognize fonts from images (563 families, 13 scripts) and search fonts by English description (fontclip-indic)."
 readme = "README.md"
 license = "Apache-2.0"
 authors = [{ name = "Anil Pai", email = "anilbpai@gmail.com" }]
@@ -60,6 +60,11 @@ train = [
 ]
 demo = [
     "gradio>=5.0",
+]
+# text -> font search (fontclip-indic: CLIP + LoRA adapter)
+search = [
+    "transformers>=4.49,<5",
+    "peft>=0.14",
 ]
 # kept for backward compatibility: safetensors + hf_hub are now base deps
 hf = []
