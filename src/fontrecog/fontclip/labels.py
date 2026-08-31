@@ -17,15 +17,19 @@ from pathlib import Path
 
 import pandas as pd
 
-# attrs whose programmatic value wins fusion (metadata is authoritative)
-DETERMINISTIC = ["heavy", "thin", "condensed", "wide", "monospace", "slanted"]
+# attrs whose programmatic value wins fusion (metadata is authoritative);
+# serif/sans-serif only score for SERIF/SANS_SERIF categories or name hits,
+# so other categories still fall through to the VLM.
+DETERMINISTIC = ["heavy", "thin", "condensed", "wide", "monospace", "slanted",
+                 "serif", "sans-serif"]
 
 CATEGORY_PRIORS = {
     "DISPLAY": {"display-poster": 80, "attention-grabbing": 65},
     "HANDWRITING": {"calligraphic": 85, "casual": 70},
     "LEGACY_DTP": {"retro-DTP": 75, "nostalgic": 55},
-    "SERIF": {"high-contrast": 60, "book-text": 60},
-    "SANS_SERIF": {"monolinear": 60},
+    "SERIF": {"high-contrast": 60, "book-text": 60, "serif": 85,
+              "sans-serif": 5},
+    "SANS_SERIF": {"monolinear": 60, "sans-serif": 85, "serif": 8},
 }
 
 
@@ -81,6 +85,11 @@ def family_scores(rows: pd.DataFrame) -> dict[str, int]:
     fam = str(rows["family"].iloc[0])
     if "mono" in fam.lower().replace(" ", ""):
         s["monospace"] = 95
+    # name is authoritative for serif class ("sans" first: names carry one)
+    if "sans" in fam.lower():
+        s["sans-serif"], s["serif"] = 90, 8
+    elif "serif" in fam.lower():
+        s["serif"], s["sans-serif"] = 90, 5
 
     cat = rows["category"].mode().iloc[0] if len(rows["category"].mode()) else ""
     for k, v in CATEGORY_PRIORS.get(str(cat), {}).items():

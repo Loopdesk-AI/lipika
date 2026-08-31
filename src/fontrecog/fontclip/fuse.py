@@ -1,8 +1,10 @@
 """P0b fusion: programmatic + 2 VLM passes -> attributes.json.
 
 Rules (plan §4.4):
-- deterministic attrs (weight/width/mono/slanted) take the programmatic
-  value when present;
+- deterministic attrs (weight/width/mono/slanted/serif-class) take the
+  programmatic value when present;
+- measured stroke contrast (contrast.json) clamps high-contrast/monolinear
+  when the ratio leaves the neutral band, and caps the opposing attr;
 - everything else = mean of the two VLM passes;
 - programmatic category priors act as soft floors (final >= prior - 15);
 - families where |vlm_mean - programmatic| > 40 on a deterministic attr are
@@ -31,24 +33,36 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prog", type=Path,
                     default=Path("data/fontclip/attr_programmatic.json"))
-    ap.add_argument("--vlm0", type=Path, required=True)
-    ap.add_argument("--vlm1", type=Path, required=True)
+    ap.add_argument("--vlm0", type=Path, required=True, nargs="+",
+                    help="pass-0 JSON(s); later files add/override attrs")
+    ap.add_argument("--vlm1", type=Path, required=True, nargs="+")
     ap.add_argument("--vocab", type=Path,
                     default=Path("data/fontclip/vocab.json"))
     ap.add_argument("--density", type=Path,
                     default=Path("data/fontclip/density.json"))
+    ap.add_argument("--contrast", type=Path,
+                    default=Path("data/fontclip/contrast.json"))
     ap.add_argument("--out", type=Path, default=Path("data/fontclip"))
     args = ap.parse_args()
+
+    def load_merge(paths: list[Path]) -> dict:
+        out: dict[str, dict] = {}
+        for p in paths:
+            for fam, scores in json.loads(p.read_text()).items():
+                out.setdefault(fam, {}).update(scores)
+        return out
 
     prog_doc = json.loads(args.prog.read_text())
     prog = prog_doc["families"]
     det = set(prog_doc["deterministic"])
-    v0 = json.loads(args.vlm0.read_text())
-    v1 = json.loads(args.vlm1.read_text())
+    v0 = load_merge(args.vlm0)
+    v1 = load_merge(args.vlm1)
     names = [a["name"] for a in
              json.loads(args.vocab.read_text())["attributes"]]
     dens = (json.loads(args.density.read_text())
             if args.density.exists() else {})
+    contrast = (json.loads(args.contrast.read_text())
+                if args.contrast.exists() else {})
 
     def heavy_floor(fam: str) -> int:
         # measured line-ink density -> heavy floor (Modak-class rescue:
@@ -91,6 +105,19 @@ def main() -> None:
             else:
                 s[n] = 0 if n == "monospace" else 50
         s["heavy"] = max(s.get("heavy", 0), heavy_floor(fam))
+        # measured stroke contrast clamps its two attrs (neutral band =
+        # no key = VLM keeps the call) and caps the opposing attr
+        c = contrast.get(fam, {})
+        for n, other in (("high-contrast", "monolinear"),
+                         ("monolinear", "high-contrast")):
+            if n in c:
+                if n in s and abs(s[n] - c[n]) > 40:
+                    disagreements.append(
+                        {"family": fam, "attr": n, "measured": c[n],
+                         "fused_before": s[n]})
+                s[n] = c[n]
+                if other not in c:
+                    s[other] = min(s.get(other, 50), 100 - c[n])
         fused[fam] = s
 
     (args.out / "attributes.json").write_text(

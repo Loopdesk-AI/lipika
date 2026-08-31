@@ -56,13 +56,20 @@ def _prompt(vocab: list[dict], scripts: list[str]) -> str:
     timeout=4 * 3600,
     volumes={"/root/data": data_vol, "/root/hf": hf_cache},
 )
-def score_all(limit: int = 0, passes: int = 2):
+def score_all(limit: int = 0, passes: int = 2, attrs: str = "",
+              tag: str = ""):
     import base64
     from pathlib import Path
 
     from vllm import LLM, SamplingParams
 
     vocab = json.loads(Path(VOCAB).read_text())["attributes"]
+    if attrs:  # score only a named subset (e.g. attrs added after a pass)
+        want = {a.strip() for a in attrs.split(",") if a.strip()}
+        vocab = [a for a in vocab if a["name"] in want]
+        missing = want - {a["name"] for a in vocab}
+        if missing:
+            raise SystemExit(f"attrs not in vocab: {sorted(missing)}")
     names = [a["name"] for a in vocab]
     index = json.loads((Path(SPEC_DIR) / "index.json").read_text())
     fams = sorted(index)
@@ -113,7 +120,7 @@ def score_all(limit: int = 0, passes: int = 2):
     for p in range(passes):
         sp = SamplingParams(temperature=0.2 if p == 0 else 0.7,
                             seed=17 + p, max_tokens=1200)
-        out_file = Path(OUT_DIR) / f"pass{p}.json"
+        out_file = Path(OUT_DIR) / f"pass{p}{tag}.json"
         done = json.loads(out_file.read_text()) if out_file.exists() else {}
         todo = [f for f in fams if f not in done]
         print(f"pass {p}: {len(todo)} to score ({len(done)} already done)")

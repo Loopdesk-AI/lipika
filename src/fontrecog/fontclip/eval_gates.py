@@ -26,7 +26,7 @@ from PIL import Image
 KEY_ATTRS = [
     "heavy", "thin", "condensed", "wide", "slanted", "round", "angular",
     "geometric", "monolinear", "calligraphic", "handwritten", "decorative",
-    "elegant", "playful", "formal",
+    "elegant", "playful", "formal", "serif", "sans-serif", "high-contrast",
 ]
 
 SCRIPT_NAMES = {
