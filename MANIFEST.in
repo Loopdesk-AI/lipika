@@ -1,0 +1,6 @@
+# Ship only the public fontrecog package from src/; anything else that
+# lives in src/ during development must never enter the sdist.
+recursive-exclude src *
+graft src/fontrecog
+exclude .env
+global-exclude __pycache__ *.py[cod]

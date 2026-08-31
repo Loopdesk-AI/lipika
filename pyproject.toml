@@ -42,6 +42,7 @@ Demo = "https://huggingface.co/spaces/anilpai/lipika-demo"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["fontrecog*"]  # never bundle private packages living in src/
 
 [tool.setuptools.package-data]
 "fontrecog.data" = ["resources/*.json"]

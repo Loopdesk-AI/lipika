@@ -12,5 +12,8 @@ dist/
 plan.md
 fontclip_plan.md
 
+# secrets
+.env
+
 # arXiv paper draft (private until disclosure)
 paper/
