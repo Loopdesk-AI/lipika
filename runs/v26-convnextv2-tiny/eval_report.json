@@ -1,0 +1,148 @@
+{
+  "real_r1": {
+    "n": 2433,
+    "family_top1": 0.894,
+    "family_top5": 0.9655,
+    "script_top1": 0.9733,
+    "weight_mae": 52.0,
+    "per_script": {
+      "bengali": {
+        "n": 158,
+        "family_top1": 0.9177,
+        "family_top5": 0.9684
+      },
+      "devanagari": {
+        "n": 974,
+        "family_top1": 0.8409,
+        "family_top5": 0.9497
+      },
+      "gujarati": {
+        "n": 179,
+        "family_top1": 0.9441,
+        "family_top5": 0.9832
+      },
+      "gurmukhi": {
+        "n": 144,
+        "family_top1": 0.9375,
+        "family_top5": 0.9722
+      },
+      "kannada": {
+        "n": 154,
+        "family_top1": 0.9221,
+        "family_top5": 0.961
+      },
+      "malayalam": {
+        "n": 154,
+        "family_top1": 0.9481,
+        "family_top5": 0.987
+      },
+      "meetei_mayek": {
+        "n": 31,
+        "family_top1": 0.9677,
+        "family_top5": 1.0
+      },
+      "odia": {
+        "n": 100,
+        "family_top1": 0.95,
+        "family_top5": 0.97
+      },
+      "ol_chiki": {
+        "n": 15,
+        "family_top1": 0.9333,
+        "family_top5": 0.9333
+      },
+      "perso_arabic": {
+        "n": 36,
+        "family_top1": 0.8611,
+        "family_top5": 1.0
+      },
+      "tamil": {
+        "n": 280,
+        "family_top1": 0.9179,
+        "family_top5": 0.9786
+      },
+      "telugu": {
+        "n": 208,
+        "family_top1": 0.9231,
+        "family_top5": 0.976
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "Noto Sans Devanagari",
+        "pred": "Noto Sans",
+        "count": 20
+      },
+      {
+        "true": "Noto Sans",
+        "pred": "Noto Sans Devanagari",
+        "count": 13
+      },
+      {
+        "true": "Lohit Bengali",
+        "pred": "Lohit Assamese",
+        "count": 4
+      },
+      {
+        "true": "Lohit Tamil",
+        "pred": "Lohit Tamil Classical",
+        "count": 4
+      },
+      {
+        "true": "Biryani",
+        "pred": "Matangi",
+        "count": 3
+      },
+      {
+        "true": "Jaini Purva",
+        "pred": "Jaini",
+        "count": 3
+      },
+      {
+        "true": "Palanquin",
+        "pred": "Palanquin Dark",
+        "count": 3
+      },
+      {
+        "true": "Tiro Devanagari Hindi",
+        "pred": "Tiro Devanagari Sanskrit",
+        "count": 3
+      },
+      {
+        "true": "Lohit Devanagari",
+        "pred": "Lohit Marathi",
+        "count": 2
+      },
+      {
+        "true": "Hind Guntur",
+        "pred": "Noto Sans Telugu",
+        "count": 2
+      },
+      {
+        "true": "Mukta Malar",
+        "pred": "Noto Sans Tamil",
+        "count": 2
+      },
+      {
+        "true": "Rajdhani",
+        "pred": "Matangi",
+        "count": 2
+      },
+      {
+        "true": "Tiro Devanagari Hindi",
+        "pred": "Tiro Devanagari Marathi",
+        "count": 2
+      },
+      {
+        "true": "Tiro Devanagari Marathi",
+        "pred": "Tiro Devanagari Sanskrit",
+        "count": 2
+      },
+      {
+        "true": "Tiro Devanagari Sanskrit",
+        "pred": "Noto Serif Gurmukhi",
+        "count": 2
+      }
+    ]
+  }
+}

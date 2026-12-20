@@ -1,0 +1,118 @@
+{
+  "v25_newfam": {
+    "n": 414,
+    "family_top1": 0.9348,
+    "family_top5": 0.9928,
+    "script_top1": 0.9928,
+    "weight_mae": 80.1,
+    "per_script": {
+      "latin": {
+        "n": 80,
+        "family_top1": 0.9125,
+        "family_top5": 0.975
+      },
+      "malayalam": {
+        "n": 131,
+        "family_top1": 0.9542,
+        "family_top5": 1.0
+      },
+      "odia": {
+        "n": 3,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "ol_chiki": {
+        "n": 72,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      },
+      "perso_arabic": {
+        "n": 124,
+        "family_top1": 0.8871,
+        "family_top5": 0.9919
+      },
+      "syloti_nagri": {
+        "n": 4,
+        "family_top1": 1.0,
+        "family_top5": 1.0
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "Aref Ruqaa",
+        "pred": "Aref Ruqaa Ink",
+        "count": 12
+      },
+      {
+        "true": "RIT Keraleeyam",
+        "pred": "Noto Sans Meetei Mayek",
+        "count": 1
+      },
+      {
+        "true": "RIT Rachana",
+        "pred": "Malini",
+        "count": 1
+      },
+      {
+        "true": "RIT Rachana",
+        "pred": "RIT Kutty",
+        "count": 1
+      },
+      {
+        "true": "RIT Thaara",
+        "pred": "Kavivanar",
+        "count": 1
+      },
+      {
+        "true": "RIT Thaara",
+        "pred": "GISTOT-BRXVinit",
+        "count": 1
+      },
+      {
+        "true": "RIT TN Joy",
+        "pred": "Gayathri",
+        "count": 1
+      },
+      {
+        "true": "RIT TN Joy",
+        "pred": "Teko",
+        "count": 1
+      },
+      {
+        "true": "RIT TN Joy",
+        "pred": "RIT Meera New",
+        "count": 1
+      },
+      {
+        "true": "RIT TN Joy",
+        "pred": "RIT Panmana",
+        "count": 1
+      },
+      {
+        "true": "RIT Unny",
+        "pred": "Uroob",
+        "count": 1
+      },
+      {
+        "true": "Amiri",
+        "pred": "Rakkas",
+        "count": 1
+      },
+      {
+        "true": "Aref Ruqaa Ink",
+        "pred": "Aref Ruqaa",
+        "count": 1
+      },
+      {
+        "true": "Lateef",
+        "pred": "Ramaraja",
+        "count": 1
+      },
+      {
+        "true": "Lateef",
+        "pred": "Noto Naskh Arabic",
+        "count": 1
+      }
+    ]
+  }
+}

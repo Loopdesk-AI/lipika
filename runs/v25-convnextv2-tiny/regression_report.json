@@ -1,0 +1,90 @@
+{
+  "pass": 12,
+  "fail": 0,
+  "cases": [
+    {
+      "case": "tiro_deva",
+      "pass": true,
+      "script": "devanagari",
+      "top_family": "Tiro Devanagari Hindi",
+      "note": ""
+    },
+    {
+      "case": "devlys010",
+      "pass": true,
+      "script": "devanagari",
+      "top_family": "Kruti Dev 010",
+      "note": ""
+    },
+    {
+      "case": "krutidev010",
+      "pass": true,
+      "script": "devanagari",
+      "top_family": "Kruti Dev 010",
+      "note": ""
+    },
+    {
+      "case": "jameel_nastaliq",
+      "pass": true,
+      "script": "perso_arabic",
+      "top_family": "Jameel Noori Nastaleeq",
+      "note": ""
+    },
+    {
+      "case": "olchiki",
+      "pass": true,
+      "script": "ol_chiki",
+      "top_family": "Noto Sans Ol Chiki",
+      "note": ""
+    },
+    {
+      "case": "ood_helvetica",
+      "pass": true,
+      "script": "latin",
+      "top_family": "Utsaah",
+      "note": ""
+    },
+    {
+      "case": "ood_times",
+      "pass": true,
+      "script": "latin",
+      "top_family": "Likhan",
+      "note": ""
+    },
+    {
+      "case": "ood_georgia",
+      "pass": true,
+      "script": "latin",
+      "top_family": "RIT Rachana",
+      "note": ""
+    },
+    {
+      "case": "real_tiro",
+      "pass": true,
+      "script": "devanagari",
+      "top_family": "Tiro Devanagari Sanskrit",
+      "note": ""
+    },
+    {
+      "case": "real_mukta_malar",
+      "pass": true,
+      "script": "tamil",
+      "top_family": "Mukta Malar",
+      "note": ""
+    },
+    {
+      "case": "real_baloo_bhaina",
+      "pass": true,
+      "script": "perso_arabic",
+      "top_family": "SakalBharati",
+      "note": "script perso_arabic but hedged (accept); family miss but unknown_font hedge (accept)"
+    },
+    {
+      "case": "real_hind_siliguri",
+      "pass": true,
+      "script": "bengali",
+      "top_family": "Hind Siliguri",
+      "note": ""
+    }
+  ]
+}
