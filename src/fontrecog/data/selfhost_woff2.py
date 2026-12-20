@@ -2,11 +2,11 @@
 
 38 KrutiDev legacy families + 9 Lohit variants have woff2_url=null / 404 in
 asset_urls.csv (user bug report #1 surfaced this). Convert their corpus TTFs
-to WOFF2 and register URLs served by the Modal app's /font endpoint
-(modal_serve.py, `fontrecog-assets` Volume).
+to WOFF2 and register URLs served from the `fonts/` folder of the public
+Hugging Face model repo.
 
     .venv/bin/python -m fontrecog.data.selfhost_woff2
-    modal volume put fontrecog-assets data/fonts/woff2_selfhost /woff2
+    hf upload loopdesk-ai/lipika data/fonts/woff2_selfhost fonts
 
 Idempotent: re-running refreshes files + rows in place.
 """
@@ -23,9 +23,7 @@ MANIFEST = Path("data/manifest/fonts_manifest.csv")
 ASSET_URLS = Path("data/manifest/asset_urls.csv")
 OUT_DIR = Path("data/fonts/woff2_selfhost")
 
-# fontrecog-serve font endpoint (query param f=<file>)
-BASE_URL = ("https://loopdesk-ai--fontrecog-serve-fontrecogservice-font"
-            ".modal.run/?f=")
+BASE_URL = "https://huggingface.co/loopdesk-ai/lipika/resolve/main/fonts/"
 
 # canonical script -> asset_urls subset naming (matches fontsource tags)
 SUBSET_NAME = {"odia": "oriya", "ol_chiki": "ol-chiki",

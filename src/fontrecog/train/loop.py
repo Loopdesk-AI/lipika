@@ -1,4 +1,4 @@
-"""Full training loop (Phase 5) — device-agnostic, called locally or on Modal.
+"""Full training loop (Phase 5) — device-agnostic (CPU, MPS or CUDA).
 
 - AMP (bf16 on CUDA), cosine LR + linear warmup, grad clip
 - eval on the pre-generated val shards (fixed images -> comparable runs)

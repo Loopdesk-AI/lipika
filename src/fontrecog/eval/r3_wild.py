@@ -6,7 +6,7 @@ real layouts, real compression. Ground truth is the site's @font-face.
 
 Workflow (screenshots taken separately with headless Chrome):
   1. crop   — cut the spec'd text boxes out of each screenshot
-  2. score  — POST each crop to the prod predict endpoint, score both
+  2. score  — run each crop through the published Lipika model, score both
               channels (classifier top-k + retrieval nearest) against the
               acceptable-family set, write r3_report.json
 
@@ -23,16 +23,14 @@ same-series siblings, and known near-identical designs (nastaliq faces).
 from __future__ import annotations
 
 import argparse
-import base64
-import io
+import functools
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import requests
 from PIL import Image
 
-PREDICT_URL = "https://loopdesk-ai--fontrecog-serve-fontrecogservice-predict.modal.run"
+MODEL = "loopdesk-ai/lipika"
 
 
 @dataclass
@@ -123,11 +121,15 @@ def montage(shots_dir: Path) -> Path:
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def _predictor():
+    from fontrecog.infer.predictor import Predictor
+    return Predictor.from_pretrained(MODEL)
+
+
 def predict(png: Path) -> dict:
-    b64 = base64.b64encode(png.read_bytes()).decode()
-    r = requests.post(PREDICT_URL, json={"image_b64": b64}, timeout=120)
-    r.raise_for_status()
-    return r.json()
+    with Image.open(png) as im:
+        return _predictor().predict(im, top_k=5)
 
 
 def score(shots_dir: Path, kind: str = "all") -> dict:

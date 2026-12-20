@@ -5,7 +5,7 @@ deterministic render used by the P3 gates, stored as npz alongside family
 metadata. The searcher embeds a text query and max-pools per family
 (optionally script-filtered).
 
-Build (GPU, via modal_fontclip.py::index):
+Build (GPU):
   python -m fontrecog.fontclip.search build --ckpt runs/fontclip/fc-v2/best
 
 Query (CPU is fine):

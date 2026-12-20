@@ -16,6 +16,7 @@ plus visually-nearest alternatives from a retrieval index.
 - 🤗 **Model**: [loopdesk-ai/lipika](https://huggingface.co/loopdesk-ai/lipika)
 - 📊 **Eval dataset**: [loopdesk-ai/lipika-eval](https://huggingface.co/datasets/loopdesk-ai/lipika-eval)
 - 🎨 **Demo**: [anilpai/lipika-demo](https://huggingface.co/spaces/anilpai/lipika-demo)
+- ✒️ **Font generator**: [Srijika](https://huggingface.co/loopdesk-ai/srijika) ([Space](https://huggingface.co/spaces/anilpai/srijika), [code](https://github.com/Loopdesk-AI/srijika))
 
 ## What it does
 
@@ -110,7 +111,9 @@ Indic scripts, so we built Lipika and open-sourced it.
   retrieval embeddings
 - **Brand/typography audits** and **document forensics** for Indic markets
 
-**Want to build an Indic font *generator*?** We'd love to help — open a
+**Need an Indic font *generator*?** [Srijika](https://huggingface.co/loopdesk-ai/srijika) uses Lipika as its frozen
+style backbone to redraw OFL template fonts into working TTFs for nine scripts. Try it in
+the [Srijika Space](https://huggingface.co/spaces/anilpai/srijika). To build your own, open a
 [GitHub issue](https://github.com/Loopdesk-AI/lipika/issues) or start a
 [HF discussion](https://huggingface.co/loopdesk-ai/lipika/discussions).
 
@@ -119,7 +122,7 @@ Indic scripts, so we built Lipika and open-sourced it.
 Everything is synthetic-first: training crops are rendered on the fly from
 font files (HarfBuzz shaping via a Pillow/raqm stack), augmented with real-
 photo-style degradations, and mixed with a small real-crop set. The corpus
-pipeline, training loop (Modal.com L4 GPUs), retrieval index build, and
+pipeline, training loop (cloud L4 GPUs), retrieval index build, and
 calibration are all in this repo:
 
 ```

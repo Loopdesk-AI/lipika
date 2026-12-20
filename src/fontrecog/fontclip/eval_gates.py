@@ -9,7 +9,7 @@ Four gates (fontclip_plan.md):
 Index = one deterministic render per (family, script) for all families;
 G2 uses held-out families only; G4 uses per-file weight pairs.
 
-Run via modal_fontclip.py::eval_remote(run_name), or locally with a GPU:
+Run locally with a GPU:
   python -m fontrecog.fontclip.eval_gates --ckpt runs/fontclip/fc-v1/best
 """
 

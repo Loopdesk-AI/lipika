@@ -1,1 +1,1 @@
-"""Training entry points (local sanity + Modal full runs)."""
+"""Training entry points (local sanity + full GPU runs)."""
